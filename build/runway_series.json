@@ -1,0 +1,152 @@
+{
+ "version": "1.0",
+ "date": "2026-12-05",
+ "sid": "d03",
+ "repo": "drawing_lab_03",
+ "short": "구조 먼저 그리기 연구실 03 · 얼굴 편",
+ "theme": "원과 기준선 · 정면 · 옆얼굴 · 같은 사람",
+ "stage": "조명이 밝은 런웨이 끝 포토 존",
+ "stage_en": "a bright photo spot with soft box lights at the end of the runway",
+ "parts": [
+  [
+   "01_front_female.html",
+   "1부 정면"
+  ],
+  [
+   "03_profile.html",
+   "3부 옆얼굴"
+  ],
+  [
+   "05_ai_face.html",
+   "5부 AI로 얼굴 고정"
+  ]
+ ],
+ "framing": "knee-up shot, the face large and clearly visible",
+ "outfit": {
+  "haru": "white blouse and a lavender jacket",
+  "sia": "black turtleneck and gray wide trousers",
+  "moa": "cream knit sweater and a brown long skirt"
+ },
+ "outfit_ko": {
+  "haru": "흰 블라우스와 라벤더 재킷(정면)",
+  "sia": "검은 터틀넥(45도 돌린 얼굴)",
+  "moa": "크림 니트(옆얼굴)"
+ },
+ "pose": {
+  "haru": "facing the camera straight on",
+  "sia": "three-quarter view, head turned 45 degrees to her left",
+  "moa": "full side profile facing left"
+ },
+ "style": null,
+ "rules": {
+  "haru": [
+   [
+    "머리는 원과 십자 기준선부터 잡는다.",
+    "Start the head from a circle and a cross guideline.",
+    "Construct the head from a circle with a vertical center line and a horizontal eye line; every feature sits on those lines."
+   ],
+   [
+    "눈은 머리 높이의 가운데쯤, 두 눈 사이는 눈 하나만큼.",
+    "Eyes at about half the head height, one eye-width apart.",
+    "Eyes sit at about half of the head height; the gap between the eyes equals one eye width; both eyes the same size."
+   ],
+   [
+    "윤곽은 원에서 깎아 낸 부드러운 턱으로.",
+    "A soft jaw carved from the circle.",
+    "A soft adult jaw carved from the circle, a defined chin, a neck about as wide as the jaw corners."
+   ]
+  ],
+  "sia": [
+   [
+    "고개를 돌리면 중심선도 얼굴 곡면을 따라 휜다.",
+    "When the head turns, the center line curves around it.",
+    "Head turned 45 degrees: the center line curves around the face, the far eye is narrower than the near eye, both eyes look the same way."
+   ],
+   [
+    "옆얼굴에서 귀는 머리 가운데보다 뒤, 코끝과 턱은 앞으로.",
+    "In profile the ear sits behind the middle, nose and chin forward.",
+    "In profile the ear sits just behind the middle of the head at eye-to-nose height; the nose tip and chin stick out in front of the face plane."
+   ],
+   [
+    "두 눈은 같은 곳을 본다.",
+    "Both eyes look at the same point.",
+    "Both pupils point at the same spot; check the eyes last."
+   ]
+  ],
+  "moa": [
+   [
+    "각도가 바뀌어도 같은 사람 — 고정값을 지킨다.",
+    "Same person at every angle.",
+    "The same person at every angle: same eye color, same hair color, the headband and the ribbon on her LEFT side stay visible."
+   ],
+   [
+    "표정을 더해도 눈·코·입 기준선은 움직이지 않는다.",
+    "Expressions do not move the guidelines.",
+    "A gentle smile changes only the mouth corners and lower eyelids; eye line and nose position stay where they were."
+   ],
+   [
+    "성인 얼굴 신호: 가로로 긴 눈, 또렷한 콧대.",
+    "Adult face cues: longer eyes, a clear nose bridge.",
+    "Adult face cues: horizontally longer eyes, a visible nose bridge and nose tip, no oversized round eyes."
+   ]
+  ]
+ },
+ "weak": [
+  "돌린 각도를 숫자(45도)로 적었다",
+  "귀 높이를 눈과 코 사이로 못 박았다",
+  "성인 얼굴 신호를 셋 다 적었다"
+ ],
+ "baseline": [
+  [
+   "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  ],
+  [
+   "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  ],
+  [
+   "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "No school uniforms or school clothing; skirts at knee length or longer."
+  ],
+  [
+   "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  ]
+ ],
+ "chars": {
+  "haru": [
+   "하루",
+   "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  ],
+  "sia": [
+   "시아",
+   "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  ],
+  "moa": [
+   "모아",
+   "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  ]
+ },
+ "role": {
+  "haru": [
+   "형태",
+   "구조·비율·자리"
+  ],
+  "sia": [
+   "표현",
+   "빛·감정·움직임"
+  ],
+  "moa": [
+   "마감",
+   "소재·디테일·점검"
+  ]
+ },
+ "judging": {},
+ "comments": {},
+ "final": {},
+ "actual": {}
+}
