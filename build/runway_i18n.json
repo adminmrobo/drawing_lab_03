@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Structure-First Drawing Lab 03 · Face",
+  "theme": "circle and guidelines · front · profile · the same person",
+  "stage": "a brightly lit photo spot at the end of the runway",
+  "parts": [
+   "Part 1 Front",
+   "Part 3 Profile",
+   "Part 5 Fixing the face with AI"
+  ],
+  "rules": {
+   "haru": [
+    "Start the head from a circle and a cross guideline.",
+    "Eyes at about half the head height, one eye-width apart.",
+    "Carve a soft jaw out of the circle."
+   ],
+   "sia": [
+    "When the head turns, the center line curves with the face.",
+    "In profile the ear is behind the middle of the head; nose tip and chin stick forward.",
+    "Both eyes look at the same point."
+   ],
+   "moa": [
+    "The same person at every angle — keep the fixed features.",
+    "Adding an expression does not move the eye, nose and mouth guidelines.",
+    "Adult face cues: horizontally longer eyes, a clear nose bridge."
+   ]
+  },
+  "weak": [
+   "wrote the turn angle as a number (45 degrees)",
+   "pinned the ear height between the eyes and nose",
+   "listed all three adult face cues"
+  ],
+  "outfit": {
+   "haru": "white blouse and lavender jacket (front)",
+   "sia": "black turtleneck (head turned 45°)",
+   "moa": "cream knit (profile)"
+  },
+  "comments": {
+   "x1": "Even in profile, Moa's ribbon is on her left. She reads as the same person.",
+   "x2": "Front, 45 degrees and profile all came out as the rules say.",
+   "x3": "Natural face shapes, and they look like adults.",
+   "teacher": "Face guidelines are something the AI already knows well, so Set 1 followed everything. Both sets score the same."
+  },
+  "actual": {
+   "s1_haru": "Front view. One eye-width between the eyes, a soft jaw. A white coat came out instead of the jacket",
+   "s1_sia": "Three-quarter view. The far eye is narrower",
+   "s1_moa": "Profile facing left. The ribbon over her left ear is visible",
+   "s2_haru": "Lavender hooded jacket. The front guidelines hold",
+   "s2_sia": "Almost the same angle as Set 1",
+   "s2_moa": "Almost the same profile as Set 1"
+  }
+ },
+ "zh": {
+  "short": "先画结构的绘画实验室 03 · 脸部篇",
+  "theme": "圆和基准线 · 正面 · 侧脸 · 同一个人",
+  "stage": "T台尽头灯光明亮的拍照区",
+  "parts": [
+   "第1部 正面",
+   "第3部 侧脸",
+   "第5部 用AI固定脸"
+  ],
+  "rules": {
+   "haru": [
+    "头部从圆和十字基准线开始。",
+    "眼睛在头高一半左右，两眼间距一只眼宽。",
+    "轮廓是从圆里削出的柔和下巴。"
+   ],
+   "sia": [
+    "头一转，中线也顺着脸的曲面弯。",
+    "侧脸时耳朵在头部中间偏后，鼻尖和下巴向前。",
+    "两只眼睛看同一个点。"
+   ],
+   "moa": [
+    "角度变了也是同一个人 — 守住固定特征。",
+    "加了表情，眼鼻口的基准线也不动。",
+    "成人脸部信号：横向较长的眼睛、清楚的鼻梁。"
+   ]
+  },
+  "weak": [
+   "用数字写出转头角度（45度）",
+   "把耳朵高度钉在眼睛和鼻子之间",
+   "写全三个成人脸部信号"
+  ],
+  "outfit": {
+   "haru": "白衬衫和淡紫外套（正面）",
+   "sia": "黑色高领衫（转45度的脸）",
+   "moa": "奶油色针织（侧脸）"
+  },
+  "comments": {
+   "x1": "侧脸时Moa的蝴蝶结也在左侧，看得出是同一个人。",
+   "x2": "正面、45度、侧脸三个角度都按规则画出来了。",
+   "x3": "脸型自然，看起来是成年人。",
+   "teacher": "脸部基准线是AI本来就熟悉的内容，第1组就全部遵守了。两组同分。"
+  },
+  "actual": {
+   "s1_haru": "正面。两眼间距一只眼宽，下巴柔和。出来的是白大褂而不是外套",
+   "s1_sia": "转头的3/4脸。远侧眼睛变窄",
+   "s1_moa": "朝左的侧脸。看得见左耳上方的蝴蝶结",
+   "s2_haru": "淡紫连帽外套。正面基准线不变",
+   "s2_sia": "和第1组几乎同一角度",
+   "s2_moa": "和第1组几乎一样的侧脸"
+  }
+ },
+ "ja": {
+  "short": "構造から先に描く研究室 03 · 顔編",
+  "theme": "円と基準線 · 正面 · 横顔 · 同じ人",
+  "stage": "ランウェイの端の明るいフォトスポット",
+  "parts": [
+   "第1部 正面",
+   "第3部 横顔",
+   "第5部 AIで顔を固定"
+  ],
+  "rules": {
+   "haru": [
+    "頭は円と十字の基準線から始める。",
+    "目は頭の高さの真ん中あたり、両目の間は目1つ分。",
+    "輪郭は円から削り出したやわらかいあご。"
+   ],
+   "sia": [
+    "顔を回すと、中心線も顔の曲面に沿って曲がる。",
+    "横顔では耳は頭の真ん中より後ろ、鼻先とあごは前へ。",
+    "両目は同じところを見る。"
+   ],
+   "moa": [
+    "角度が変わっても同じ人 — 固定値を守る。",
+    "表情を加えても目・鼻・口の基準線は動かない。",
+    "大人の顔のサイン：横に長い目、はっきりした鼻筋。"
+   ]
+  },
+  "weak": [
+   "回した角度を数字（45度）で書いた",
+   "耳の高さを目と鼻の間に固定した",
+   "大人の顔のサインを3つとも書いた"
+  ],
+  "outfit": {
+   "haru": "白いブラウスとラベンダーのジャケット（正面）",
+   "sia": "黒いタートルネック（45度回した顔）",
+   "moa": "クリーム色のニット（横顔）"
+  },
+  "comments": {
+   "x1": "横顔でもモアのリボンは左にあります。同じ人に見えます。",
+   "x2": "正面・45度・横顔の3つの角度がすべてルールどおりに出ました。",
+   "x3": "顔の形が自然で、大人に見えます。",
+   "teacher": "顔の基準線ルールはAIがもともとよく知っている内容なので、第1セットで全部守りました。両セット同点です。"
+  },
+  "actual": {
+   "s1_haru": "正面。両目の間が目1つ分で、あごがやわらかい。ジャケットではなく白衣が出た",
+   "s1_sia": "顔を回した3/4の顔。遠い側の目が細くなった",
+   "s1_moa": "左を向いた横顔。左耳の上のリボンが見える",
+   "s2_haru": "ラベンダーのフード付きジャケット。正面の基準線はそのまま",
+   "s2_sia": "第1セットとほぼ同じ角度",
+   "s2_moa": "第1セットとほぼ同じ横顔"
+  }
+ },
+ "ru": {
+  "short": "Сначала структура · Лаборатория 03 · Лицо",
+  "theme": "круг и опорные линии · анфас · профиль · один и тот же человек",
+  "stage": "ярко освещённая фотозона в конце подиума",
+  "parts": [
+   "Часть 1 Анфас",
+   "Часть 3 Профиль",
+   "Часть 5 Закрепляем лицо с ИИ"
+  ],
+  "rules": {
+   "haru": [
+    "Голову начинать с круга и крестовой опорной линии.",
+    "Глаза примерно на середине высоты головы, между ними — ширина глаза.",
+    "Контур — мягкий подбородок, вырезанный из круга."
+   ],
+   "sia": [
+    "Когда голова поворачивается, центральная линия изгибается по лицу.",
+    "В профиль ухо за серединой головы, кончик носа и подбородок впереди.",
+    "Оба глаза смотрят в одну точку."
+   ],
+   "moa": [
+    "Под любым углом — тот же человек: держать постоянные черты.",
+    "С выражением лица опорные линии глаз, носа и рта не сдвигаются.",
+    "Признаки взрослого лица: вытянутые по горизонтали глаза, ясная спинка носа."
+   ]
+  },
+  "weak": [
+   "записали угол поворота числом (45 градусов)",
+   "закрепили высоту уха между глазами и носом",
+   "перечислили все три признака взрослого лица"
+  ],
+  "outfit": {
+   "haru": "белая блузка и лавандовый жакет (анфас)",
+   "sia": "чёрная водолазка (поворот на 45°)",
+   "moa": "кремовый вязаный свитер (профиль)"
+  },
+  "comments": {
+   "x1": "Даже в профиль бант Моа слева. Это тот же человек.",
+   "x2": "Анфас, 45 градусов и профиль вышли по правилам.",
+   "x3": "Формы лица естественные, выглядят взрослыми.",
+   "teacher": "Опорные линии лица ИИ и так хорошо знает, поэтому набор 1 выполнил всё. Оба набора набрали поровну."
+  },
+  "actual": {
+   "s1_haru": "Анфас. Между глазами ширина глаза, мягкий подбородок. Вместо жакета вышел белый халат",
+   "s1_sia": "Поворот на три четверти. Дальний глаз уже",
+   "s1_moa": "Профиль влево. Виден бант над левым ухом",
+   "s2_haru": "Лавандовая куртка с капюшоном. Опорные линии анфаса на месте",
+   "s2_sia": "Почти тот же угол, что в наборе 1",
+   "s2_moa": "Почти тот же профиль, что в наборе 1"
+  }
+ },
+ "uz": {
+  "short": "Tuzilma avval chizish laboratoriyasi 03 · Yuz",
+  "theme": "doira va yo‘naltiruvchi chiziqlar · old tomon · profil · o‘sha odam",
+  "stage": "podium oxiridagi yorug‘ foto-joy",
+  "parts": [
+   "1-qism Old tomon",
+   "3-qism Profil",
+   "5-qism Yuzni AI bilan qotirish"
+  ],
+  "rules": {
+   "haru": [
+    "Boshni doira va xochsimon yo‘naltiruvchi chiziqdan boshlang.",
+    "Ko‘zlar bosh balandligining taxminan o‘rtasida, oralig‘i bitta ko‘z eni.",
+    "Kontur — doiradan yo‘nib olingan yumshoq jag‘."
+   ],
+   "sia": [
+    "Bosh burilganda markaziy chiziq ham yuz bo‘ylab egiladi.",
+    "Profilda quloq boshning o‘rtasidan orqada, burun uchi va iyak oldinda.",
+    "Ikkala ko‘z bir nuqtaga qaraydi."
+   ],
+   "moa": [
+    "Har qanday burchakda o‘sha odam — o‘zgarmas belgilarni saqlang.",
+    "Ifoda qo‘shilsa ham ko‘z, burun, og‘iz chiziqlari siljimaydi.",
+    "Katta yosh belgilari: eniga cho‘ziq ko‘zlar, aniq burun qirrasi."
+   ]
+  },
+  "weak": [
+   "burilish burchagini raqam bilan (45 daraja) yozdik",
+   "quloq balandligini ko‘z va burun orasiga mahkamladik",
+   "katta yoshning uchala belgisini yozdik"
+  ],
+  "outfit": {
+   "haru": "oq bluzka va lavanda kurtka (old tomon)",
+   "sia": "qora golf (45° burilgan yuz)",
+   "moa": "krem rang to‘qima (profil)"
+  },
+  "comments": {
+   "x1": "Profilda ham Moaning lentasi chapda. O‘sha odamligi ko‘rinib turibdi.",
+   "x2": "Old tomon, 45 daraja va profil — uchala burchak qoidaga ko‘ra chiqdi.",
+   "x3": "Yuz shakllari tabiiy va kattalarga o‘xshaydi.",
+   "teacher": "Yuz chiziqlarini AI allaqachon yaxshi biladi, shuning uchun 1-to‘plamdayoq hammasini bajardi. Ikkala to‘plam teng ball oldi."
+  },
+  "actual": {
+   "s1_haru": "Old tomon. Ko‘zlar orasi bitta ko‘z eni, jag‘ yumshoq. Kurtka o‘rniga oq xalat chiqdi",
+   "s1_sia": "Burilgan 3/4 yuz. Uzoqdagi ko‘z torroq",
+   "s1_moa": "Chapga qaragan profil. Chap quloq ustidagi lenta ko‘rinadi",
+   "s2_haru": "Lavanda kapyushonli kurtka. Old tomon chiziqlari joyida",
+   "s2_sia": "1-to‘plam bilan deyarli bir xil burchak",
+   "s2_moa": "1-to‘plam bilan deyarli bir xil profil"
+  }
+ },
+ "vi": {
+  "short": "Vẽ cấu trúc trước · Phòng thí nghiệm 03 · Khuôn mặt",
+  "theme": "hình tròn và đường dựng · chính diện · nghiêng · cùng một người",
+  "stage": "góc chụp ảnh sáng đèn cuối sàn diễn",
+  "parts": [
+   "Phần 1 Chính diện",
+   "Phần 3 Mặt nghiêng",
+   "Phần 5 Cố định khuôn mặt bằng AI"
+  ],
+  "rules": {
+   "haru": [
+    "Đầu bắt đầu từ hình tròn và đường chữ thập.",
+    "Mắt ở khoảng giữa chiều cao đầu, hai mắt cách nhau một mắt.",
+    "Đường viền là cằm mềm gọt ra từ hình tròn."
+   ],
+   "sia": [
+    "Khi quay đầu, đường giữa cũng cong theo mặt.",
+    "Mặt nghiêng: tai lùi sau giữa đầu, chóp mũi và cằm nhô ra trước.",
+    "Hai mắt nhìn cùng một điểm."
+   ],
+   "moa": [
+    "Góc nào cũng là cùng một người — giữ đặc điểm cố định.",
+    "Thêm biểu cảm thì đường dựng mắt, mũi, miệng vẫn không xê dịch.",
+    "Dấu hiệu mặt người lớn: mắt dài theo chiều ngang, sống mũi rõ."
+   ]
+  },
+  "weak": [
+   "ghi góc quay bằng số (45 độ)",
+   "chốt chiều cao tai giữa mắt và mũi",
+   "ghi đủ cả ba dấu hiệu mặt người lớn"
+  ],
+  "outfit": {
+   "haru": "áo blouse trắng và áo khoác tím (chính diện)",
+   "sia": "áo len cổ lọ đen (mặt quay 45°)",
+   "moa": "áo len kem (mặt nghiêng)"
+  },
+  "comments": {
+   "x1": "Ngay cả khi nghiêng, nơ của Moa vẫn ở bên trái. Nhìn ra cùng một người.",
+   "x2": "Cả ba góc chính diện, 45 độ và nghiêng đều ra đúng quy tắc.",
+   "x3": "Khuôn mặt tự nhiên, trông là người lớn.",
+   "teacher": "Đường dựng khuôn mặt là thứ AI vốn đã rành, nên bộ 1 đã làm theo tất cả. Hai bộ bằng điểm."
+  },
+  "actual": {
+   "s1_haru": "Chính diện. Hai mắt cách nhau một mắt, cằm mềm. Ra áo blouse trắng dài thay vì áo khoác",
+   "s1_sia": "Mặt quay 3/4. Mắt phía xa hẹp lại",
+   "s1_moa": "Mặt nghiêng nhìn sang trái. Thấy nơ trên tai trái",
+   "s2_haru": "Áo khoác có mũ màu tím. Đường dựng chính diện giữ nguyên",
+   "s2_sia": "Gần như cùng góc với bộ 1",
+   "s2_moa": "Mặt nghiêng gần như bộ 1"
+  }
+ }
+}
