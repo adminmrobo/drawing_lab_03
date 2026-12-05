@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 구조 먼저 그리기 연구실 03 · 얼굴 편 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/drawing_lab_03/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `A soft jaw carved from the circle.`  
    2세트: `A soft adult jaw carved from the circle, a defined chin, a neck about as wide as the jaw corners.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Both eyes look at the same point.`  
    2세트: `Both pupils point at the same spot; check the eyes last.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Adult face cues: longer eyes, a clear nose bridge.`  
    2세트: `Adult face cues: horizontally longer eyes, a visible nose bridge and nose tip, no oversized round eyes.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.

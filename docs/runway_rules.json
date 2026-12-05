@@ -1,6 +1,6 @@
 {
  "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 구조 먼저 그리기 연구실 03 · 얼굴 편",
- "version": "1.0",
+ "version": "1.1",
  "source": "https://adminmrobo.github.io/drawing_lab_03/runway.html",
  "baseline": [
   {
@@ -45,7 +45,7 @@
      "en_reinforced": "A soft adult jaw carved from the circle, a defined chin, a neck about as wide as the jaw corners."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a bright photo spot with soft box lights at the end of the runway), soft daylight, a few audience silhouettes far in the background. Framing: knee-up shot, the face large and clearly visible.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: white blouse and a lavender jacket.\nPose: facing the camera straight on.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Construct the head from a circle with a vertical center line and a horizontal eye line; every feature sits on those lines.\n2. Eyes sit at about half of the head height; the gap between the eyes equals one eye width; both eyes the same size.\n3. A soft adult jaw carved from the circle, a defined chin, a neck about as wide as the jaw corners.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "sia": {
@@ -72,7 +72,7 @@
      "en_reinforced": "Both pupils point at the same spot; check the eyes last."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a bright photo spot with soft box lights at the end of the runway), soft daylight, a few audience silhouettes far in the background. Framing: knee-up shot, the face large and clearly visible.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black turtleneck and gray wide trousers.\nPose: three-quarter view, head turned 45 degrees to her left.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Head turned 45 degrees: the center line curves around the face, the far eye is narrower than the near eye, both eyes look the same way.\n2. In profile the ear sits just behind the middle of the head at eye-to-nose height; the nose tip and chin stick out in front of the face plane.\n3. Both pupils point at the same spot; check the eyes last.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "moa": {
@@ -99,10 +99,69 @@
      "en_reinforced": "Adult face cues: horizontally longer eyes, a visible nose bridge and nose tip, no oversized round eyes."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (a bright photo spot with soft box lights at the end of the runway), soft daylight, a few audience silhouettes far in the background. Framing: knee-up shot, the face large and clearly visible.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: cream knit sweater and a brown long skirt.\nPose: full side profile facing left.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. The same person at every angle: same eye color, same hair color, the headband and the ribbon on her LEFT side stay visible.\n2. A gentle smile changes only the mouth corners and lower eyelids; eye line and nose position stay where they were.\n3. Adult face cues: horizontally longer eyes, a visible nose bridge and nose tip, no oversized round eyes.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   }
  },
- "judging": {},
+ "judging": {
+  "s1": {
+   "haru": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  },
+  "s2": {
+   "haru": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  }
+ },
  "note": "규칙 속 숫자는 예시값입니다."
 }
