@@ -47,6 +47,8 @@
 ## 원리와 출처
 그리기 원리는 YANAMi 『男女の顔の描き分け 角度別・年齢別・表情別のキャラデッサン』(ホビージャパン, 2018) 1장을 참고해 정리했습니다. 그 밖의 출처(Loomis 1956, Farkas 외 1985, RePaint 2022, 잠재 확산 모델 2022)는 각 페이지 바닥글에 있습니다. 비율 숫자는 모두 설명용 예시값입니다.
 
+- 인형으로 직접 돌려 보기: 1·3·4·5부 끝에 그 부의 자세나 표정을 한 일곱 인형을 두고 [캐릭터 엔진](https://adminmrobo.github.io/drawing_lab_engine_part01/)의 같은 장면으로 연결합니다(한국어판). 자료 `build/dolls.json`, 그림 `assets/dolls/`, 넣는 코드 `build/add_dolls.py`
+
 ## 빌드와 점검
 ```
 python3 build/build.py && python3 build/check_numbers.py && python3 build/make_og.py
