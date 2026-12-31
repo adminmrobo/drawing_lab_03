@@ -52,7 +52,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The neutral face from the front. Measure whether the gap between the eyes is a little wider than one eye.",
+    "Switch the view to \"Structure\" to see the guide lines of the face."
+   ],
+   "zh": [
+    "正面的基本脸。量一量两眼间距是否略宽于一只眼。",
+    "切换到“结构”视图，看脸的基准线。"
+   ],
+   "ja": [
+    "正面から見た基本の顔です。両目の間が目一つ分より少し広いか測ってみてください。",
+    "表示を「構造」に変えて、顔の基準線を見てください。"
+   ],
+   "uz": [
+    "Old tomondan oddiy yuz. Koʻzlar orasi bitta koʻzdan biroz kengmi, oʻlchab koʻring.",
+    "Koʻrinishni «Tuzilish»ga oʻtkazib, yuzning yoʻnaltiruvchi chiziqlarini koʻring."
+   ],
+   "ru": [
+    "Обычное лицо спереди. Измерьте, чуть ли шире одного глаза расстояние между глазами.",
+    "Включите вид «Строение» и посмотрите на направляющие лица."
+   ],
+   "vi": [
+    "Khuôn mặt cơ bản nhìn thẳng. Hãy đo xem khoảng giữa hai mắt có rộng hơn một con mắt một chút không.",
+    "Chuyển sang chế độ \"Cấu trúc\" để xem các đường chuẩn của khuôn mặt."
+   ]
+  }
  },
  "03_profile.html": {
   "see": "정확히 옆에서 본 얼굴입니다. 귀는 머리 앞뒤의 가운데보다 뒤쪽에 있습니다. 머리카락에 가려 귀가 안 보이는 인물도 있습니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The face exactly from the side. The ear sits behind the middle of the head. On some characters hair hides the ear.",
+    "Switch the view to \"Outline\" and look only at the curves of forehead, nose and chin."
+   ],
+   "zh": [
+    "正侧面的脸。耳朵位于头部前后中点偏后处。有些人物的耳朵被头发遮住。",
+    "切换到“轮廓”视图，只看额头、鼻子、下巴的起伏。"
+   ],
+   "ja": [
+    "真横から見た顔です。耳は頭の前後の真ん中より後ろにあります。髪に隠れて耳が見えない人物もいます。",
+    "表示を「輪郭」に変えて、額・鼻・顎の凹凸だけを見てください。"
+   ],
+   "uz": [
+    "Aniq yondan yuz. Quloq bosh oʻrtasidan orqaroqda. Baʼzi personajlarda quloqni soch yopib turadi.",
+    "Koʻrinishni «Kontur»ga oʻtkazib, faqat peshona, burun va iyak egriligini koʻring."
+   ],
+   "ru": [
+    "Лицо точно в профиль. Ухо расположено позади середины головы. У некоторых персонажей его закрывают волосы.",
+    "Включите вид «Контур» и смотрите только на линию лба, носа и подбородка."
+   ],
+   "vi": [
+    "Khuôn mặt nhìn đúng từ bên. Tai nằm lùi sau điểm giữa của đầu. Ở vài nhân vật tai bị tóc che.",
+    "Chuyển sang chế độ \"Đường viền\" và chỉ xem đường cong của trán, mũi, cằm."
+   ]
+  }
  },
  "04_variation.html": {
   "see": "졸린 표정을 절반만 넣은 얼굴입니다. 위 눈꺼풀이 조금 내려와 인상이 순해졌습니다.",
@@ -162,7 +214,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Half of a sleepy expression. The upper eyelids are slightly lowered, which softens the look.",
+    "Change \"Left eye open\" and \"Right eye open\" little by little and see how the eyelids alone change the look."
+   ],
+   "zh": [
+    "只加入一半的困倦表情。上眼睑略微下垂，神情变得柔和。",
+    "一点点改变“左眼睁开”和“右眼睁开”，看仅凭眼睑神情如何变化。"
+   ],
+   "ja": [
+    "眠い表情を半分だけ入れた顔です。上まぶたが少し下がり、やわらかい印象になりました。",
+    "「左目の開き」と「右目の開き」を少しずつ変え、まぶただけで印象が変わるのを見てください。"
+   ],
+   "uz": [
+    "Uyquli ifodaning yarmi. Yuqori qovoqlar biroz tushib, qiyofa yumshagan.",
+    "«Chap koʻz ochiqligi» va «Oʻng koʻz ochiqligi»ni oz-ozdan oʻzgartirib, faqat qovoqlar qiyofani oʻzgartirishini koʻring."
+   ],
+   "ru": [
+    "Сонное выражение вполсилы. Верхние веки чуть опущены, и лицо стало мягче.",
+    "Понемногу меняйте «Левый глаз открыт» и «Правый глаз открыт»: впечатление меняют одни веки."
+   ],
+   "vi": [
+    "Biểu cảm buồn ngủ chỉ một nửa. Mí trên hơi hạ xuống làm nét mặt dịu đi.",
+    "Đổi dần \"Độ mở mắt trái\" và \"Độ mở mắt phải\", xem chỉ mí mắt cũng làm nét mặt khác đi."
+   ]
+  }
  },
  "05_ai_face.html": {
   "see": "45도 돌린 얼굴입니다. 얼굴을 돌려도 눈의 높이는 그대로입니다.",
@@ -217,6 +295,32 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A face turned 45 degrees. The height of the eyes stays the same when the face turns.",
+    "Set \"Side turn\" to 0, 45 and 90 degrees and check that the eye line does not move."
+   ],
+   "zh": [
+    "转了 45 度的脸。脸转动后眼睛的高度不变。",
+    "把“水平旋转”设为 0、45、90 度，确认眼睛高度没有移动。"
+   ],
+   "ja": [
+    "45度回した顔です。顔を回しても目の高さはそのままです。",
+    "「横回転」を0度、45度、90度に変えて、目の高さが動かないか確かめてください。"
+   ],
+   "uz": [
+    "45 darajaga burilgan yuz. Yuz burilsa ham koʻz balandligi oʻzgarmaydi.",
+    "«Yonga aylanish»ni 0, 45 va 90 darajaga qoʻyib, koʻz chizigʻi siljimasligini tekshiring."
+   ],
+   "ru": [
+    "Лицо, повёрнутое на 45 градусов. При повороте высота глаз не меняется.",
+    "Поставьте «Поворот вбок» на 0, 45 и 90 градусов и проверьте, что линия глаз не сдвигается."
+   ],
+   "vi": [
+    "Khuôn mặt xoay 45 độ. Xoay mặt nhưng độ cao của mắt vẫn giữ nguyên.",
+    "Đặt \"Xoay ngang\" ở 0, 45 và 90 độ, kiểm tra đường mắt không di chuyển."
+   ]
+  }
  }
 }
