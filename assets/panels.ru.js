@@ -10,9 +10,9 @@ var P={};
 /* ---------- 공용 도구 ---------- */
 function el(tag,a,parent){var e=document.createElementNS(NS,tag);for(var k in a){if(a[k]!=null)e.setAttribute(k,a[k]);}if(parent)parent.appendChild(e);return e;}
 function ktxt(p,x,y,s,a){a=a||{};var t=el('text',{x:x,y:y,'font-size':a.size||13,fill:a.fill||C.muted,'font-family':KFONT,'text-anchor':a.anchor||'start','font-weight':a.weight||'normal'},p);t.textContent=s;return t;}
-function svgOf(h,W,H,label){h.innerHTML='';return el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Experiment figure: '+(label||noteOf(h))},h);}
+function svgOf(h,W,H,label){h.innerHTML='';return el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Рисунок опыта: '+(label||noteOf(h))},h);}
 function noteOf(h){var n=h.parentNode&&h.parentNode.querySelector('.ph small');return n?n.textContent:'';}
-function canvasOf(h,W,H,mw){h.innerHTML='';var c=document.createElement('canvas');c.width=W;c.height=H;c.style.width='100%';c.style.maxWidth=(mw||W*1.2)+'px';c.style.margin='0 auto';c.style.height='auto';c.style.display='block';c.style.borderRadius='10px';c.setAttribute('role','img');c.setAttribute('aria-label','Experiment figure: '+noteOf(h));h.appendChild(c);return c;}
+function canvasOf(h,W,H,mw){h.innerHTML='';var c=document.createElement('canvas');c.width=W;c.height=H;c.style.width='100%';c.style.maxWidth=(mw||W*1.2)+'px';c.style.margin='0 auto';c.style.height='auto';c.style.display='block';c.style.borderRadius='10px';c.setAttribute('role','img');c.setAttribute('aria-label','Рисунок опыта: '+noteOf(h));h.appendChild(c);return c;}
 function out(h){return h.parentNode.querySelector('.readout');}
 function ctl(h){return h.parentNode.querySelector('.ctrl');}
 function f2(v,d){d=d==null?2:d;if(d===0)return String(Math.round(v));var m=Math.pow(10,d);var s=(Math.round(v*m)/m).toFixed(d);s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return s;}
@@ -93,7 +93,7 @@ function faceFront(s,o){o=o||{};var G=faceGeo(o),cx=G.cx,sex=G.sex,g=el('g',{},s
       else el('rect',{x:x-rw/2,y:y0,width:rw,height:rh,rx:4,fill:'none',stroke:C.blue,'stroke-width':3},g);});
     pth(g,'M'+P2(exs[0]+rw/2,G.eyelid+eh*0.3)+' Q'+P2(cx,G.eyelid+eh*0.1)+' '+P2(exs[1]-rw/2,G.eyelid+eh*0.3),{stroke:C.blue,w:2.5});}
   if(o.guide){var gx1=cx-G.half-40,gx2=cx+G.half+26;var L=o.guide===true?['hair','eyelid','nose','mouth']:o.guide;
-    var lab={hair:'Линия волос',eyelid:'Upper eyelid',nose:'Under the nose',mouth:'Mouth',brow:'Бровь'};L.forEach(function(k){var y=k==='brow'?G.browY:G[k];hline(s,gx1+30,gx2,y,lab[k],k==='mouth'||k==='hair'?FC.guide2:FC.guide,true);});
+    var lab={hair:'Линия волос',eyelid:'Верхнее веко',nose:'Низ носа',mouth:'Рот',brow:'Бровь'};L.forEach(function(k){var y=k==='brow'?G.browY:G[k];hline(s,gx1+30,gx2,y,lab[k],k==='mouth'||k==='hair'?FC.guide2:FC.guide,true);});
     el('line',{x1:gx1+20,y1:G.top,x2:gx1+20,y2:G.chin,stroke:FC.guide2,'stroke-width':1.5},s);el('line',{x1:gx1+14,y1:G.top,x2:gx1+26,y2:G.top,stroke:FC.guide2,'stroke-width':1.5},s);el('line',{x1:gx1+14,y1:G.chin,x2:gx1+26,y2:G.chin,stroke:FC.guide2,'stroke-width':1.5},s);}
   G.g=g;return G;}
 /* 옆얼굴(왼쪽을 본다) */
@@ -136,7 +136,7 @@ function faceSide(s,o){o=o||{};var G=sideGeo(o),cx=G.cx,cy=G.cy,r=G.r,sex=G.sex,
   pth(g,'M'+P2(tri[0][0]-1,tri[0][1])+' L'+P2(tri[1][0]+3,tri[1][1]-1),{w:sex==='f'?3.6:2.6});
   pth(g,'M'+P2(F+0.06*r,G.brow-0.02*r)+' Q'+P2(F+0.13*r,G.brow-0.05*r)+' '+P2(F+0.2*r+(sex==='m'?0.06*r:0),G.brow-0.01*r),{w:sex==='f'?1.6:2.8});
   G.eyeTri=tri;G.g=root;G.nape=N;G.backX=backX;
-  if(o.guide){var x1=F-0.42*r,x2=cx+r*1.25;var lab={hair:'Линия волос',brow:'Бровь',eyelid:'Upper eyelid',nose:'Under the nose',mouth:'Mouth'};(o.guide===true?['eyelid','nose']:o.guide).forEach(function(k){hline(s,x1,x2,G[k],lab[k],k==='brow'||k==='hair'?FC.guide2:FC.guide,true);});}
+  if(o.guide){var x1=F-0.42*r,x2=cx+r*1.25;var lab={hair:'Линия волос',brow:'Бровь',eyelid:'Верхнее веко',nose:'Низ носа',mouth:'Рот'};(o.guide===true?['eyelid','nose']:o.guide).forEach(function(k){hline(s,x1,x2,G[k],lab[k],k==='brow'||k==='hair'?FC.guide2:FC.guide,true);});}
   return G;}
 /* 앞에서 본 목·어깨 */
 function bustFront(s,o){var sex=o.sex||'f',cx=o.cx||260,top=o.top||30,H=o.H||170;var G=faceGeo({sex:sex,cx:cx,top:top,H:H});var hw=G.half*2;
@@ -164,29 +164,29 @@ P.p1_lines=function(h){var W=520,H=440;
     var G=faceFront(s,{sex:'f',cx:250,top:40,H:360,eyelid:e,nose:n,guide:true,hairCol:rv(h,'hair')?'#D8C09A':null});
     var top=40,HH=360;[[0.5,'1/2'],[0.75,'1/4']].forEach(function(q){var y=top+HH*q[0];el('line',{x1:28,y1:y,x2:52,y2:y,stroke:C.teal,'stroke-width':3},s);ktxt(s,24,y+4,q[1],{size:12,fill:C.teal,anchor:'end',weight:'bold'});});
     var e24=e*24,n24=n*24;out(h).innerHTML='При высоте головы 24 верхнее веко находится сверху на <b>'+f2(e24,1)+'</b>, под носом от подбородка <b>'+f2(n24,1)+'</b>. '+
-      verdict(Math.abs(e-0.5)<0.021,Math.abs(e-0.5)<0.021?'Веко — в самой середине (12)':'Веко '+(e<0.5?'Upward':'Downward')+' 치우침 — 이마가 '+(e<0.5?'Narrow':'Шире')+' 보입니다')+' · '+
-      verdict(Math.abs(n-0.25)<0.021,Math.abs(n-0.25)<0.021?'Under-nose line is at 1/4 from the chin (6)':'Under-nose line is off the 1/4 mark — the lower face is '+(n>0.25?'Short':'Длиннее')+' 보입니다');}
+      verdict(Math.abs(e-0.5)<0.021,Math.abs(e-0.5)<0.021?'Веко — в самой середине (12)':'Веко '+(e<0.5?'Вверх':'Вниз')+' смещение — открытость лба: '+(e<0.5?'узка':'Шире')+' на вид')+' · '+
+      verdict(Math.abs(n-0.25)<0.021,Math.abs(n-0.25)<0.021?'Низ носа на 1/4 от подбородка (6)':'Низ носа ушёл от 1/4 — нижняя часть лица '+(n>0.25?'коротка':'Длиннее')+' на вид');}
   allIn(h,draw);draw();};
 P.p1_shave=function(h){var W=520,H=420;
   function draw(){var cb=rv(h,'cheek')/100,k=rv(h,'shave')/100;var s=svgOf(h,W,H);bg(s,W,H);
     el('circle',{cx:260,cy:210,r:170,fill:'rgba(224,51,127,.10)',stroke:'#d0d6de','stroke-width':1.5},s);
     var G=faceFront(s,{sex:'f',cx:260,top:40,H:340,cheek:cb,shave:k});
-    var bulge=G.cy+G.R*(0.42+cb*0.6);hline(s,60,470,G.mouth,'Mouth height',FC.guide2,true);el('circle',{cx:260-G.xw-2,cy:bulge,r:7,fill:FC.hot,stroke:'#fff','stroke-width':2},s);el('circle',{cx:260+G.xw+2,cy:bulge,r:7,fill:FC.hot,stroke:'#fff','stroke-width':2},s);
-    var rel=(bulge-G.mouth)/G.H;var lab=rel>0.03?'Округлое и юное впечатление':rel<-0.05?'Стройное и зрелое впечатление':'Medium — basic face';
-    out(h).innerHTML='The fullest part of the cheek (orange dot) is <b>'+(rel>=0?'Downward ':'Upward ')+f2(Math.abs(rel)*100,1)+'%</b> → <b>'+lab+'</b>. Толщина, срезанная с боков круга (розовый): на уровне глаз~носа <b>'+f2((1-k)*100,0)+'%</b>. '+(k>0.9?verdict(false,'Недостаточно срезано — лицо выглядит широким и плоским'):k<0.78?verdict(false,'Слишком срезано — щёки выглядят впалыми.'):verdict(true,'Толщина срезания подходящая'))+' <span class="hint">같은 20대 성인이어도 볼 위치만으로 인상이 달라집니다.</span>';}
+    var bulge=G.cy+G.R*(0.42+cb*0.6);hline(s,60,470,G.mouth,'Высота рта',FC.guide2,true);el('circle',{cx:260-G.xw-2,cy:bulge,r:7,fill:FC.hot,stroke:'#fff','stroke-width':2},s);el('circle',{cx:260+G.xw+2,cy:bulge,r:7,fill:FC.hot,stroke:'#fff','stroke-width':2},s);
+    var rel=(bulge-G.mouth)/G.H;var lab=rel>0.03?'Округлое и юное впечатление':rel<-0.05?'Стройное и зрелое впечатление':'Середина — базовое лицо';
+    out(h).innerHTML='Самое выпуклое место щеки (оранжевая точка) относительно рта: <b>'+(rel>=0?'ниже на ':'выше на ')+f2(Math.abs(rel)*100,1)+'%</b> → <b>'+lab+'</b>. Толщина, срезанная с боков круга (розовый): на уровне глаз~носа <b>'+f2((1-k)*100,0)+'%</b>. '+(k>0.9?verdict(false,'Недостаточно срезано — лицо выглядит широким и плоским'):k<0.78?verdict(false,'Слишком срезано — щёки выглядят впалыми.'):verdict(true,'Толщина срезания подходящая'))+' <span class="hint">Даже у взрослых 20+ лет одно лишь положение щёк меняет впечатление.</span>';}
   allIn(h,draw);draw();};
 P.p1_eyes=function(h){var W=520,H=400,tilt=0;seg2(h,function(v){tilt=+v;draw();});
   function draw(){var gap=rv(h,'gap')/100;var s=svgOf(h,W,H);bg(s,W,H);var G=faceFront(s,{sex:'f',cx:260,top:30,H:340,gap:gap,tilt:tilt,hairCol:'#D8C09A'});
     var y=G.eyelid-4,ew=G.ew,eh=G.eh;var xs=[G.cx-G.half,G.eyes[0]-ew/2,G.eyes[0]+ew/2,G.eyes[1]-ew/2,G.eyes[1]+ew/2,G.cx+G.half];
     for(var i=0;i<5;i++){el('rect',{x:xs[i],y:y,width:Math.max(0,xs[i+1]-xs[i]),height:eh+8,fill:i%2?'none':'rgba(224,51,127,.12)',stroke:FC.guide,'stroke-width':1.4},s);}
-    var side=(G.half*2-2*ew-G.gapPx)/2;out(h).innerHTML='Если ширину глаза принять за 1, расстояние между глазами <b>'+f2(gap,2)+'</b>, глаза~контур <b>'+f2(side/ew,2)+'</b> (합계 '+f2(2+gap+2*side/ew,2)+'). '+
-      (gap<0.95?verdict(false,'Глаза посажены так близко, что выглядят стянутыми к центру.'):gap>1.45?verdict(false,'Расстояние между глазами слишком большое — глаза кажутся сдвинутыми к краям лица.'):verdict(true,'Чуть шире одного глаза — подходяще.'))+' · 모양: <b>'+(tilt>0?'Upturned eyes (cut a small triangle from the outer top)':tilt<0?'Drooping eyes (cut a small triangle from the inner top)':'Базовые глаза')+'</b>';}
+    var side=(G.half*2-2*ew-G.gapPx)/2;out(h).innerHTML='Если ширину глаза принять за 1, расстояние между глазами <b>'+f2(gap,2)+'</b>, глаза~контур <b>'+f2(side/ew,2)+'</b> (всего '+f2(2+gap+2*side/ew,2)+'). '+
+      (gap<0.95?verdict(false,'Глаза посажены так близко, что выглядят стянутыми к центру.'):gap>1.45?verdict(false,'Расстояние между глазами слишком большое — глаза кажутся сдвинутыми к краям лица.'):verdict(true,'Чуть шире одного глаза — подходяще.'))+' · форма: <b>'+(tilt>0?'Приподнятые глаза (срезан треугольничек сверху снаружи)':tilt<0?'Опущенные глаза (срезан треугольничек сверху изнутри)':'Базовые глаза')+'</b>';}
   onIn(pick(h,'[name=gap]'),draw);draw();};
 P.p1_parts=function(h){var W=520,H=440;
   function draw(){var sh=rv(h,'shift')/1000,m=rv(h,'mouth')/100;var s=svgOf(h,W,H);bg(s,W,H);
     var G=faceFront(s,{sex:'f',cx:260,top:40,H:340,shift:sh,mouth:m,hairCol:'#D8C09A',guide:['eyelid','nose','mouth']});
-    var midR=(G.nose-G.eyelid)/G.H,low=(G.chin-G.nose)/G.H;out(h).innerHTML='Move the whole part <b>'+f2(sh*100,1)+'%</b> 내림 · 입은 코 밑~턱의 <b>'+f2(m*100,0)+'%</b> 지점. 눈꺼풀~코 밑 <b>'+f2(midR*100,1)+'%</b> / 코 밑~턱 <b>'+f2(low*100,1)+'%</b>. '+
-      (sh<0.008?'Оставлено по эталону — и так подходит, но середина может казаться немного длиннее.':sh<=0.026?verdict(true,'Slightly lowered, so the face looks compact'):verdict(false,'Слишком опущено — подбородок короткий, лоб кажется широким.'))+' · '+(Math.abs(m-0.5)<=0.08?verdict(true,'The mouth sits roughly midway between the nose and chin'):verdict(false,m<0.5?'The mouth is touching the nose.':'The mouth is touching the chin.'));}
+    var midR=(G.nose-G.eyelid)/G.H,low=(G.chin-G.nose)/G.H;out(h).innerHTML='Все черты разом <b>'+f2(sh*100,1)+'%</b> вниз · рот на отрезке нос–подбородок: <b>'+f2(m*100,0)+'%</b>. Веко – низ носа <b>'+f2(midR*100,1)+'%</b> / низ носа – подбородок <b>'+f2(low*100,1)+'%</b>. '+
+      (sh<0.008?'Оставлено по эталону — и так подходит, но середина может казаться немного длиннее.':sh<=0.026?verdict(true,'чуть ниже — лицо выглядит собранным'):verdict(false,'Слишком опущено — подбородок короткий, лоб кажется широким.'))+' · '+(Math.abs(m-0.5)<=0.08?verdict(true,'Рот примерно посередине между носом и подбородком'):verdict(false,m<0.5?'Рот прилип к носу':'Рот прилип к подбородку'));}
   allIn(h,draw);draw();};
 /* ===================== 2부 정면 남성(박사) ===================== */
 P.p2_shogi=function(h){var W=520,H=470;
@@ -194,28 +194,28 @@ P.p2_shogi=function(h){var W=520,H=470;
     el('circle',{cx:260,cy:30+r,r:r,fill:'none',stroke:'#c7ced8','stroke-width':1.5,'stroke-dasharray':'4 4'},s);
     var G=faceFront(s,{sex:'m',cx:260,top:30,r:r,attach:at,tip:tip,cut:cut});
     var ratio=G.H/(2*G.xw);var bad=tip>1.0,shortF=ratio<1.45;
-    out(h).innerHTML='Face length ÷ width = '+f2(G.H,0)+' ÷ '+f2(2*G.xw,0)+' = <b>'+f2(ratio,2)+'</b> · 장기말을 원 중심에서 <b>'+f2(at,2)+'r</b> под ним · обрезать кончик подбородка <b>'+f2(cut*100,0)+'%</b>. '+
-      (bad?verdict(false,'The pawn is long and the chin is pointed, so the balance is poor'):shortF?verdict(false,'The face is too short, so a masculine long face doesn\'t come out'):verdict(true,'A naturally long face'))+(cut>=0.5&&!bad?' · 턱 끝을 넓게 잘라 각진 남성 턱입니다.':'');}
+    out(h).innerHTML='Длина лица ÷ ширина = '+f2(G.H,0)+' ÷ '+f2(2*G.xw,0)+' = <b>'+f2(ratio,2)+'</b> · фишку янги сдвиньте от центра круга на <b>'+f2(at,2)+'r</b> под ним · обрезать кончик подбородка <b>'+f2(cut*100,0)+'%</b>. '+
+      (bad?verdict(false,'Фигура сёги длинная, подбородок острый — баланс плохой'):shortF?verdict(false,'Лицо короткое, мужского удлинённого лица не выходит'):verdict(true,'Естественно удлинённое лицо'))+(cut>=0.5&&!bad?' · кончик подбородка срезан широко — угловатый мужской подбородок.':'');}
   allIn(h,draw);draw();};
 P.p2_thirds=function(h){var W=520,H=470;
   function draw(){var b=rv(h,'brow')/100,n=rv(h,'nose')/100;var s=svgOf(h,W,H);bg(s,W,H);var r=110,top=30;var G0=faceGeo({sex:'m',cx:250,top:top,r:r});var HH=G0.H,hair=top+HH*0.17;
     var by=top+HH*b,ny=top+HH*n;var G=faceFront(s,{sex:'m',cx:250,top:top,r:r,browY:by-4,nose:(G0.chin-ny)/HH,hairCol:'#3a3a44'});
-    [[hair,'Линия волос'],[by,'Бровь'],[ny,'Under the nose'],[G.chin,'Chin']].forEach(function(q){hline(s,120,420,q[0],q[1],FC.guide,true);});
+    [[hair,'Линия волос'],[by,'Бровь'],[ny,'Низ носа'],[G.chin,'Подбородок']].forEach(function(q){hline(s,120,420,q[0],q[1],FC.guide,true);});
     var a=by-hair,bb=ny-by,c=G.chin-ny,mx=Math.max(a,bb,c),mn=Math.min(a,bb,c);var t=HH/26;
-    out(h).innerHTML='При высоте головы 26: линия волос ~ бровь <b>'+f2(a/t,1)+'</b> · 눈썹~코 밑 <b>'+f2(bb/t,1)+'</b> · 코 밑~턱 <b>'+f2(c/t,1)+'</b>. '+((mx-mn)/t<=0.8?verdict(true,'The three intervals are equal — a well-balanced face'):bb>c?verdict(false,'Из-за длинной средней части лицо выглядит растянутым'):verdict(false,'Расстояния неравномерны'));}
+    out(h).innerHTML='При высоте головы 26: линия волос ~ бровь <b>'+f2(a/t,1)+'</b> · брови – низ носа <b>'+f2(bb/t,1)+'</b> · низ носа – подбородок <b>'+f2(c/t,1)+'</b>. '+((mx-mn)/t<=0.8?verdict(true,'Три интервала равны — собранное лицо'):bb>c?verdict(false,'Из-за длинной средней части лицо выглядит растянутым'):verdict(false,'Расстояния неравномерны'));}
   allIn(h,draw);draw();};
 P.p2_compare=function(h){var W=560,H=440,mode='both';seg2(h,function(v){mode=v;draw();});
   function draw(){var s=svgOf(h,W,H);bg(s,W,H);var HH=360,top=40;
     if(mode!=='m'){var F=faceFront(s,{sex:'f',cx:mode==='both'?150:280,top:top,H:HH,guide:mode==='f'?true:null});}
     if(mode!=='f'){var M=faceFront(s,{sex:'m',cx:mode==='both'?410:280,top:top,H:HH,guide:mode==='m'?true:null});}
-    if(mode==='both'){var Fg=faceGeo({sex:'f',cx:150,top:top,H:HH}),Mg=faceGeo({sex:'m',cx:410,top:top,H:HH});[['eyelid','Upper eyelid'],['nose','Under the nose'],['mouth','Mouth']].forEach(function(k,i){el('line',{x1:40,y1:Fg[k[0]],x2:270,y2:Fg[k[0]],stroke:FC.guide,'stroke-dasharray':'5 4'},s);el('line',{x1:290,y1:Mg[k[0]],x2:530,y2:Mg[k[0]],stroke:C.blue,'stroke-dasharray':'5 4'},s);ktxt(s,280,(Fg[k[0]]+Mg[k[0]])/2+4,k[1],{size:11.5,anchor:'middle',fill:C.ink});});}
+    if(mode==='both'){var Fg=faceGeo({sex:'f',cx:150,top:top,H:HH}),Mg=faceGeo({sex:'m',cx:410,top:top,H:HH});[['eyelid','Верхнее веко'],['nose','Низ носа'],['mouth','Рот']].forEach(function(k,i){el('line',{x1:40,y1:Fg[k[0]],x2:270,y2:Fg[k[0]],stroke:FC.guide,'stroke-dasharray':'5 4'},s);el('line',{x1:290,y1:Mg[k[0]],x2:530,y2:Mg[k[0]],stroke:C.blue,'stroke-dasharray':'5 4'},s);ktxt(s,280,(Fg[k[0]]+Mg[k[0]])/2+4,k[1],{size:11.5,anchor:'middle',fill:C.ink});});}
     var Fg2=faceGeo({sex:'f',top:0,H:24}),Mg2=faceGeo({sex:'m',top:0,H:24});
-    out(h).innerHTML='По высоте головы 24 · Ж: от основания носа до подбородка <b>'+f2(24-Fg2.nose,1)+'</b>, рот от подбородка <b>'+f2(24-Fg2.mouth,1)+'</b>, высота:ширина глаза <b>1:1</b>, расстояние между глазами <b>немного больше 1 глаза</b> · Муж.: под носом <b>'+f2(24-Mg2.nose,1)+'</b>(조금 높게), 입 <b>'+f2(24-Mg2.mouth,1)+'</b>(1/3 от носа), глаза <b>1:2</b>, расстояние между глазами <b>1 глаз</b>. Верхние веки у обоих <b>12(1/2)</b>.';}
+    out(h).innerHTML='По высоте головы 24 · Ж: от основания носа до подбородка <b>'+f2(24-Fg2.nose,1)+'</b>, рот от подбородка <b>'+f2(24-Fg2.mouth,1)+'</b>, высота:ширина глаза <b>1:1</b>, расстояние между глазами <b>немного больше 1 глаза</b> · Муж.: под носом <b>'+f2(24-Mg2.nose,1)+'</b> (чуть выше), рот <b>'+f2(24-Mg2.mouth,1)+'</b>(1/3 от носа), глаза <b>1:2</b>, расстояние между глазами <b>1 глаз</b>. Верхние веки у обоих <b>12(1/2)</b>.';}
   draw();};
 P.p2_neck=function(h){var W=540,H=460,sex='m';seg2(h,function(v){sex=v;draw();});
   function draw(){var nk=rv(h,'neck')/100,tw=rv(h,'tri')/100;var s=svgOf(h,W,H);bg(s,W,H);var B=bustFront(s,{sex:sex,cx:270,top:30,H:180,neckW:nk,triW:tw,tri:true,chest:rv(h,'chest')});
     var okN=Math.abs(nk-1)<=0.15,okT=sex==='m'?tw>=2&&tw<=2.4:tw>=1.05&&tw<=1.3;
-    out(h).innerHTML=(sex==='m'?'Мужчина':'Female')+' · 목 너비 = '+(sex==='m'?'между чёрными зрачками':'Расстояние между глазами')+' × <b>'+f2(nk,2)+'</b> · 어깨 삼각형 너비 = 머리 너비 × <b>'+f2(tw,2)+'</b>. '+verdict(okN,okN?'Толщина шеи в норме':nk<1?'Шея тонкая, и голова кажется висящей в воздухе':'Шея толстая, и выглядит тяжеловато')+' · '+verdict(okT,okT?'Shoulder width is appropriate':(sex==='m'?'Ширина мужских плеч — чуть больше двух ширин головы':'Female shoulders slightly wider than the head'));}
+    out(h).innerHTML=(sex==='m'?'Мужчина':'Женщина')+' · ширина шеи = '+(sex==='m'?'между чёрными зрачками':'Расстояние между глазами')+' × <b>'+f2(nk,2)+'</b> · ширина треугольника плеч = ширина головы × <b>'+f2(tw,2)+'</b>. '+verdict(okN,okN?'Толщина шеи в норме':nk<1?'Шея тонкая, и голова кажется висящей в воздухе':'Шея толстая, и выглядит тяжеловато')+' · '+verdict(okT,okT?'Ширина плеч в норме':(sex==='m'?'Ширина мужских плеч — чуть больше двух ширин головы':'Женские плечи — чуть шире головы'));}
   allIn(h,draw);draw();};
 /* ===================== 3부 옆얼굴(시아·박사) ===================== */
 P.p3_frame=function(h){var W=540,H=440,sex='f';seg2(h,function(v){sex=v;pick(h,'[name=rot]').value=0;draw();});
@@ -224,36 +224,36 @@ P.p3_frame=function(h){var W=540,H=440,sex='f';seg2(h,function(v){sex=v;pick(h,'
     else{el('rect',{x:cx-r*1.02,y:cy-r,width:r*2.08,height:r*1.85,fill:'none',stroke:'#c7ced8','stroke-dasharray':'4 4'},s);pth(s,'M'+P2(cx-r,cy+0.05*r)+' L'+P2(cx-r*0.95,cy+0.95*r)+' L'+P2(cx+0.02*r,cy+0.74*r)+' L'+P2(cx+0.08*r,cy+0.05*r),{stroke:C.blue,w:2.2,op:.7});el('ellipse',{cx:cx+0.05*r,cy:cy-0.12*r,rx:r*1.02,ry:r*0.86,fill:'none',stroke:'#c7ced8','stroke-dasharray':'4 4'},s);}
     var G=faceSide(s,{sex:sex,cx:cx,cy:cy,r:r,eyeRot:rot,guide:['eyelid']});
     var t=G.eyeTri;el('line',{x1:t[0][0],y1:t[0][1]-30,x2:t[0][0],y2:t[0][1]+40,stroke:FC.guide2,'stroke-dasharray':'4 3'},s);
-    var want=sex==='f'?10:20;out(h).innerHTML=(sex==='f'?'Female: circle + L-shape, nose tip pointed':'Мужчина: слегка вытянутый по горизонтали прямоугольник + наклонённый стакан (подбородок) + лежащее яйцо (голова)')+' · 옆 눈은 기울어진 삼각김밥, 눈썹 뿌리에서 <b>'+rot+'° внутрь. '+verdict(Math.abs(rot-want)<=4,Math.abs(rot-want)<=4?'Эталон ('+want+'° внутрь/наружу) подходит':rot<want?'Недостаточный наклон — глаза прилегают к передней стороне лица, и лицо выглядит плоским':'Слишком наклонено — глаза кажутся провалившимися внутрь лица.');}
+    var want=sex==='f'?10:20;out(h).innerHTML=(sex==='f'?'Женщина: круг + L, кончик носа острый':'Мужчина: слегка вытянутый по горизонтали прямоугольник + наклонённый стакан (подбородок) + лежащее яйцо (голова)')+' · глаз в профиль — наклонённый треугольный онигири, от начала брови <b>'+rot+'° внутрь. '+verdict(Math.abs(rot-want)<=4,Math.abs(rot-want)<=4?'Эталон ('+want+'° внутрь/наружу) подходит':rot<want?'Недостаточный наклон — глаза прилегают к передней стороне лица, и лицо выглядит плоским':'Слишком наклонено — глаза кажутся провалившимися внутрь лица.');}
   onIn(pick(h,'[name=rot]'),draw);draw();};
 P.p3_ear=function(h){var W=540,H=440,sex='f';seg2(h,function(v){sex=v;draw();});
   function draw(){var ex=rv(h,'ear')/100;var s=svgOf(h,W,H);bg(s,W,H);var cx=290,cy=190,r=125;var G=faceSide(s,{sex:sex,cx:cx,cy:cy,r:r,earX:ex});
     el('line',{x1:G.front,y1:G.top-12,x2:G.front+G.W,y2:G.top-12,stroke:FC.guide2,'stroke-width':1.5},s);el('line',{x1:cx,y1:G.top-20,x2:cx,y2:G.chin,stroke:FC.guide2,'stroke-dasharray':'4 4'},s);ktxt(s,cx,G.top-24,'1/2',{size:12,anchor:'middle',fill:FC.guide2});
     el('line',{x1:G.earX,y1:G.top-20,x2:G.earX,y2:G.chin,stroke:FC.guide,'stroke-width':2},s);
     var d20=ex*20;var ok=sex==='f'?ex>=0.52&&ex<=0.6:ex>=0.62&&ex<=0.72;
-    out(h).innerHTML='If forehead to back of head is taken as 20, the front of the ear is at <b>'+f2(d20,1)+'</b> ('+f2(ex*100,0)+'%). '+verdict(ok,ok?(sex==='f'?'1/2보다 조금 뒤 — 여성 기준':'1/2보다 꽤 뒤 — 실제 사람에 가까운 남성 기준'):ex<0.5?'Уши смещены вперёд относительно середины — лицо выглядит плоским, а затылок кажется большим.':'Уши слишком сзади — лицо выглядит вытянутым.');}
+    out(h).innerHTML='Если от лба до затылка — 20, то перед ухом от лба <b>'+f2(d20,1)+'</b> ('+f2(ex*100,0)+'%). '+verdict(ok,ok?(sex==='f'?'чуть дальше 1/2 — женская норма':'заметно дальше 1/2 — мужская норма, близкая к реальной'):ex<0.5?'Уши смещены вперёд относительно середины — лицо выглядит плоским, а затылок кажется большим.':'Уши слишком сзади — лицо выглядит вытянутым.');}
   onIn(pick(h,'[name=ear]'),draw);draw();};
 P.p3_nose=function(h){var W=540,H=440,sex='m';seg2(h,function(v){sex=v;draw();});
   function draw(){var mid=rv(h,'mid')/100,lip=rv(h,'lip')/100;var s=svgOf(h,W,H);bg(s,W,H);var G=faceSide(s,{sex:sex,cx:300,cy:185,r:120,mid:mid,lip:lip,guide:sex==='m'?['hair','brow','nose']:['brow','nose']});
-    hline(s,G.front-50,G.front+G.W*1.1,G.chin,'Chin',FC.guide2,true);
+    hline(s,G.front-50,G.front+G.W*1.1,G.chin,'Подбородок',FC.guide2,true);
     var a=G.nose-G.brow,b=G.chin-G.nose;var monkey=a>b*1.15,lipBad=sex==='f'?lip>0.45:false;
-    out(h).innerHTML='Бровь ~ основание носа : основание носа ~ подбородок = <b>'+f2(a/b,2)+'</b> : 1 · 입술 기복 <b>'+f2(lip*100,0)+'%</b>. '+(monkey?verdict(false,'Из-за длинной средней части лицо выглядит растянутым (как мордочка обезьяны)'):verdict(true,'Расстояния равномерны'))+' · '+(sex==='f'?(lipBad?verdict(false,'In an anime-style female profile, large lip relief makes the mouth area look protruding — omit it or keep it small by pushing the chin out slightly'):verdict(true,'An anime-style expression with lip relief reduced slightly')):(lip<0.3?verdict(false,'У мужчины рельеф губ должен быть выражен, тогда образ ближе к полуреализму.'):verdict(true,'Мужской рельеф губ')));}
+    out(h).innerHTML='Бровь ~ основание носа : основание носа ~ подбородок = <b>'+f2(a/b,2)+'</b> : 1 · рельеф губ <b>'+f2(lip*100,0)+'%</b>. '+(monkey?verdict(false,'Из-за длинной средней части лицо выглядит растянутым (как мордочка обезьяны)'):verdict(true,'Расстояния равномерны'))+' · '+(sex==='f'?(lipBad?verdict(false,'В аниме-профиле женщины крупный рельеф губ выпячивает зону рта — уберите его или чуть выдвиньте подбородок'):verdict(true,'Аниме-манера со сглаженным рельефом губ')):(lip<0.3?verdict(false,'У мужчины рельеф губ должен быть выражен, тогда образ ближе к полуреализму.'):verdict(true,'Мужской рельеф губ')));}
   allIn(h,draw);draw();};
 P.p3_neck=function(h){var W=540,H=460,sex='f';seg2(h,function(v){sex=v;draw();});
   function draw(){var ang=rv(h,'ang'),nw=rv(h,'nw')/100,cur=rv(h,'curve');var s=svgOf(h,W,H);bg(s,W,H);var G=faceSide(s,{sex:sex,cx:290,cy:160,r:110,neckAngle:ang,neckW:nw,curve:cur,scm:true});
     el('circle',{cx:G.cx,cy:G.cy,r:5,fill:FC.guide},s);var ok1=ang>=3&&ang<=8,want=sex==='f'?0.25:0.5,ok2=Math.abs(nw-want)<=0.05;
-    out(h).innerHTML='Наклон шеи <b>'+ang+'°</b> · ширина шеи = ширина головы × <b>'+f2(nw,2)+'</b> · 분홍 띠는 귀 뒤에서 쇄골 가운데로 내려가는 목 근육(흉쇄유돌근). '+verdict(ok1,ok1?'5° 안팎으로 기울임':ang<3?'Выглядит как кукла, стоящая по стойке «смирно» с прямой спиной.':'Слишком наклонено вперёд — похоже на «черепашью» шею.')+' · '+verdict(ok2,ok2?(sex==='f'?'1/4 ширины головы':'1/2 ширины головы'):'Толщина шеи относительно эталона ('+(sex==='f'?'1/4':'1/2')+')과 다릅니다')+' · '+(cur?verdict(true,'Голова и шея соединены плавной кривой'):verdict(false,'Соединено без изгибов, выглядит жёстко, как кукла'));}
+    out(h).innerHTML='Наклон шеи <b>'+ang+'°</b> · ширина шеи = ширина головы × <b>'+f2(nw,2)+'</b> · розовая полоса — мышца шеи, идущая из-за уха к середине ключиц (грудино-ключично-сосцевидная). '+verdict(ok1,ok1?'5° или около того наклона':ang<3?'Выглядит как кукла, стоящая по стойке «смирно» с прямой спиной.':'Слишком наклонено вперёд — похоже на «черепашью» шею.')+' · '+verdict(ok2,ok2?(sex==='f'?'1/4 ширины головы':'1/2 ширины головы'):'Толщина шеи относительно эталона ('+(sex==='f'?'1/4':'1/2')+') — отличается')+' · '+(cur?verdict(true,'Голова и шея соединены плавной кривой'):verdict(false,'Соединено без изгибов, выглядит жёстко, как кукла'));}
   allIn(h,draw);draw();};
 /* ===================== 4부 변형과 점검(하루) ===================== */
 P.p4_jito=function(h){var W=520,H=380;
   function draw(){var lid=rv(h,'lid')/100,br=rv(h,'brow')/100;var s=svgOf(h,W,H);bg(s,W,H);faceFront(s,{sex:'f',cx:260,top:30,H:320,lid:lid,brow:br,hairCol:'#E9909A',smile:lid>0.3?1:4});
-    var lab=lid<0.15?'Базовые глаза':br>0.5?'Half-closed eyes + raised eyebrows → a bold, confident impression':'Half-closed eyes → a lazy or indifferent impression';out(h).innerHTML='Upper eyelid <b>'+f2(lid*100,0)+'%</b> 내리고 눈썹을 <b>'+f2(br*100,0)+'%</b> 올림 → <b>'+lab+'</b>. На месте исходного века остаётся тонкая линия (показывает, что размер глаза сохранён).';}
+    var lab=lid<0.15?'Базовые глаза':br>0.5?'Полуприкрытые глаза + поднятые брови → дерзкий, самоуверенный вид':'Полуприкрытые глаза → томный или равнодушный вид';out(h).innerHTML='Верхнее веко <b>'+f2(lid*100,0)+'%</b> вниз, а брови на <b>'+f2(br*100,0)+'%</b> вверх → <b>'+lab+'</b>. На месте исходного века остаётся тонкая линия (показывает, что размер глаза сохранён).';}
   allIn(h,draw);draw();};
 P.p4_glasses=function(h){var W=520,H=380;
   function draw(){var rim=rv(h,'rim')/100,un=rv(h,'under'),sx=rv(h,'drop')/100;var s=svgOf(h,W,H);bg(s,W,H);var G=faceFront(s,{sex:'f',cx:260,top:30,H:320,hairCol:'#E9909A',glasses:{rim:rim,under:un,drop:sx}});
     var rh=G.eh*rim,top=G.eyelid+G.eh*0.5-rh/2+sx*G.eh,eyeT=G.eyelid,eyeB=G.eyelid+G.eh;var lines=un?[top+rh]:[top,top+rh];var cover=0;lines.forEach(function(y){if(y>eyeT+G.eh*0.15&&y<eyeB-G.eh*0.1)cover+=1;});
     var irisT=G.eyelid-G.eh*0.2,irisB=G.eyelid+G.eh*1.2;var hit=lines.filter(function(y){return y>irisT&&y<irisB;}).length;
-    out(h).innerHTML='Высота оправы (линзы) = высота глаза × <b>'+f2(rim,2)+'</b>'+(un?' · 위 테 없는 언더림':' · 테 전체')+' · 눈을 가로지르거나 바짝 붙은 테 <b>'+hit+'</b> строка. '+(hit?verdict(false,'The frame sits over the eyes and obscures them — enlarge the rim or use an under-rim'):verdict(true,'The frame clears the eyes, so the whole eye shape is visible'))+' <span class="hint">애니풍 여성 얼굴은 눈이 크고 귀가 낮아 테가 눈에 걸리기 쉽습니다.</span>';}
+    out(h).innerHTML='Высота оправы (линзы) = высота глаза × <b>'+f2(rim,2)+'</b>'+(un?' · без верхнего ободка (under-rim)':' · полная оправа')+' · оправа пересекает глаз или прилегает вплотную <b>'+hit+'</b> строка. '+(hit?verdict(false,'Оправа пересекает глаза и мешает — увеличьте ободок или сделайте нижнюю оправу'):verdict(true,'Оправа обходит глаза, разрез виден целиком'))+' <span class="hint">У женских лиц в стиле аниме глаза большие, а уши низкие, поэтому оправа легко задевает глаза.</span>';}
   allIn(h,draw);draw();};
 P.p4_pose=function(h){var W=540,H=460;
   function draw(){var tilt=rv(h,'tilt'),turn=rv(h,'turn');var s=svgOf(h,W,H);bg(s,W,H);var cx=270;var g=el('g',{transform:'rotate('+(-tilt*0.5)+' '+cx+' 330)'},s);
@@ -261,12 +261,12 @@ P.p4_pose=function(h){var W=540,H=460;
     pth(g,'M'+P2(cx+turn*1.2,ty-8)+' L'+P2(cx+turn*2.2,460),{stroke:FC.guide,dash:'6 4',w:2});
     el('ellipse',{cx:cx-sw+12,cy:ty+tilt*2.2+28,rx:26,ry:36,fill:'none',stroke:'rgba(224,51,127,.6)','stroke-width':1.8},g);el('ellipse',{cx:cx+sw-12,cy:ty-tilt*2.2+28,rx:26,ry:36,fill:'none',stroke:'rgba(224,51,127,.6)','stroke-width':1.8},g);
     el('rect',{x:cx-22,y:200,width:44,height:70,fill:FC.skin,stroke:FC.ink,'stroke-width':2},s);faceFront(s,{sex:'m',cx:cx,top:20,H:220,hairCol:'#3a3a44'});
-    var stiff=Math.max(0,100-tilt*6-turn*2.5);out(h).innerHTML='Shoulder tilt <b>'+tilt+'°</b> · поворот тела <b>'+turn+'</b> → 딱딱함 지수 <b>'+f2(stiff,0)+'</b> (예시 계산: 100 − 기울기×6 − 비틀기×2.5). '+(stiff>70?verdict(false,'Both the face and body are frontal, so it looks stiff like an ID photo'):stiff<25?verdict(false,'Слишком повёрнуто — лицо и тело выглядят отдельно.'):verdict(true,'Face frontal, body slightly angled below the neck — looks natural'));}
+    var stiff=Math.max(0,100-tilt*6-turn*2.5);out(h).innerHTML='Наклон плеч <b>'+tilt+'°</b> · поворот тела <b>'+turn+'</b> → индекс жёсткости <b>'+f2(stiff,0)+'</b> (пример расчёта: 100 − наклон×6 − скручивание×2.5). '+(stiff>70?verdict(false,'И лицо, и тело анфас — скованно, как фото на документы'):stiff<25?verdict(false,'Слишком повёрнуто — лицо и тело выглядят отдельно.'):verdict(true,'Лицо анфас, ниже шеи чуть вполоборота — естественно'));}
   allIn(h,draw);draw();};
 P.p4_check=function(h){var W=540,H=440;
   function draw(){var bk=rv(h,'back')/100,cu=rv(h,'chin');var s=svgOf(h,W,H);bg(s,W,H);var G=faceSide(s,{sex:'m',cx:290,cy:180,r:118,back:bk,chinUp:cu});
     el('circle',{cx:G.cx+0.02*G.r,cy:G.cy-0.08*G.r,r:G.r*1.02,fill:'none',stroke:FC.guide,'stroke-width':1.6,'stroke-dasharray':'6 4'},s);
-    var bulge=bk>0.25,jut=cu>-3&&cu<6;out(h).innerHTML='Выпирание затылка <b>'+f2(bk*100,0)+'%</b> · 턱 각도 <b>'+cu+'°</b>('+(cu<0?'Натяжение':cu>0?'Подъём':'Front')+'). '+(bulge?verdict(false,'Затылок выходит за пределы окружности размера головы (пунктир), и голова выглядит тяжёлой и тупой'):verdict(true,'Затылок находится внутри окружности'))+' · '+(jut?'На рисунке с уменьшенной шеей при этом угле подбородок легко кажется выступающим вперёд — попробуйте втянуть подбородок (−8° и меньше) или поднять его заметно выше (10° и больше).':verdict(true,'Changed the chin direction to reduce the protruding feel'));}
+    var bulge=bk>0.25,jut=cu>-3&&cu<6;out(h).innerHTML='Выпирание затылка <b>'+f2(bk*100,0)+'%</b> · угол челюсти <b>'+cu+'°</b>('+(cu<0?'Натяжение':cu>0?'Подъём':'Прямо')+'). '+(bulge?verdict(false,'Затылок выходит за пределы окружности размера головы (пунктир), и голова выглядит тяжёлой и тупой'):verdict(true,'Затылок находится внутри окружности'))+' · '+(jut?'На рисунке с уменьшенной шеей при этом угле подбородок легко кажется выступающим вперёд — попробуйте втянуть подбородок (−8° и меньше) или поднять его заметно выше (10° и больше).':verdict(true,'Изменили направление подбородка, и он меньше выпирает'));}
   allIn(h,draw);draw();};
 /* ===================== 5부 AI와 얼굴 ===================== */
 var FQ={sex:[['','— Пол —'],['f','woman'],['m','man']],shape:[['','— Контур —'],['round','soft rounded jaw, cheeks fullest at mouth level'],['oval','slim oval face, cheeks fullest above mouth level'],['angular','defined angular jaw, square chin tip']],
@@ -275,11 +275,11 @@ var FQ={sex:[['','— Пол —'],['f','woman'],['m','man']],shape:[['','— К
  view:[['','— Угол —'],['front','front view, body turned slightly'],['three','three-quarter view'],['side','side profile facing left, neck tilted forward about five degrees']],
  age:[['','— Возраст · запреты —'],['adult','an adult in their late twenties with adult proportions; not childlike, no school uniform']]};
 function faceForm(host,onchange){var form=document.createElement('div');form.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px;width:100%';host.appendChild(form);
-  var lab={sex:'Gender cues',shape:'Outline',eyes:'Форма и расстояние глаз',parts:'Part height',view:'угол',age:'Возраст · запрещено'};
+  var lab={sex:'Признаки пола',shape:'Контур',eyes:'Форма и расстояние глаз',parts:'Высота черт',view:'угол',age:'Возраст · запрещено'};
   Object.keys(FQ).forEach(function(k){var l=document.createElement('label');l.innerHTML=lab[k]+' <select name="'+k+'">'+FQ[k].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select>';form.appendChild(l);});
   form.querySelectorAll('select').forEach(function(x){x.addEventListener('change',onchange);});
   return function(){var o={};Object.keys(FQ).forEach(function(k){o[k]=form.querySelector('[name='+k+']').value;});return o;};}
-function facePrompt(o){var t=[],sc=0,miss=[],warn=[];var nm={sex:'Gender',shape:'Outline',eyes:'Глаза',parts:'Part height',view:'угол',age:'Возраст · запрещено'};
+function facePrompt(o){var t=[],sc=0,miss=[],warn=[];var nm={sex:'Пол',shape:'Контур',eyes:'Глаза',parts:'Высота черт',view:'угол',age:'Возраст · запрещено'};
   Object.keys(FQ).forEach(function(k){if(o[k]){sc++;var v=FQ[k].filter(function(x){return x[0]===o[k];})[0][1];t.push(v);}else miss.push(nm[k]);});
   if(o.sex==='m'&&o.eyes==='big')warn.push('Мужчина с большими круглыми глазами — легко выглядит юношески или по-женски.');
   if(o.sex==='f'&&o.shape==='angular')warn.push('Угловатый подбородок — если это не задумано, женское лицо выглядит жёстким');
@@ -288,8 +288,8 @@ function facePrompt(o){var t=[],sc=0,miss=[],warn=[];var nm={sex:'Gender',shape:
   var text='Portrait of '+(o.sex==='m'?'a man':o.sex==='f'?'a woman':'a person')+'.\n'+t.slice(o.sex?1:0).map(function(x){return '- '+x;}).join('\n')+'\nNo text, no logos, not resembling any famous character.';
   return {text:text,score:sc,miss:miss,warn:warn};}
 P.p5_prompt=function(h){h.innerHTML='';var get=faceForm(h,draw);var pb=document.createElement('div');pb.className='promptbox';pb.innerHTML='<b>Собранное описание лица</b><pre aria-live="polite"></pre><button type="button" class="btn">Копировать</button>';h.appendChild(pb);
-  pb.querySelector('button').addEventListener('click',function(){var t=pb.querySelector('pre').textContent;var b=this;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!';},function(){b.textContent='Select and copy it yourself';});});
-  function draw(){var r=facePrompt(get());pb.querySelector('pre').textContent=r.text;out(h).innerHTML='Checklist <b>'+r.score+' / 6</b>'+(r.miss.length?' · 빠진 것: '+r.miss.join(', '):' · 다 찼습니다')+(r.warn.length?'<br>'+r.warn.map(function(w){return verdict(false,w);}).join('<br>'):'');}
+  pb.querySelector('button').addEventListener('click',function(){var t=pb.querySelector('pre').textContent;var b=this;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано';},function(){b.textContent='Выделите и скопируйте сами';});});
+  function draw(){var r=facePrompt(get());pb.querySelector('pre').textContent=r.text;out(h).innerHTML='Чек-лист <b>'+r.score+' / 6</b>'+(r.miss.length?' · не хватает: '+r.miss.join(', '):' · всё заполнено')+(r.warn.length?'<br>'+r.warn.map(function(w){return verdict(false,w);}).join('<br>'):'');}
   draw();};
 P.p5_turn=function(h){var W=620,H=300;
   function draw(){var ang=rv(h,'ang'),keep=rv(h,'keep');var s=svgOf(h,W,H);bg(s,W,H);var HH=180,top=50,base=top+HH*0.5;
@@ -297,9 +297,9 @@ P.p5_turn=function(h){var W=620,H=300;
     var t=ang/90,cx2=290,drift=keep?0:t*0.08;var g=el('g',{},s);faceFront(g,{sex:'f',cx:cx2,top:top,H:HH,eyelid:0.5-drift,hairCol:'#1E1B22',gap:1.1*(1-t*0.5)});
     g.setAttribute('transform','translate('+(cx2)+',0) scale('+(1-t*0.35)+',1) translate('+(-cx2)+',0)');
     var r=HH/1.8;faceSide(s,{sex:'f',cx:480,cy:top+r,r:r});
-    hline(s,10,600,base,'',FC.guide);ktxt(s,600,base-8,'1/2 선',{size:12,anchor:'end',fill:FC.guide,weight:'bold'});
-    ktxt(s,100,H-12,'Front',{size:12.5,anchor:'middle'});ktxt(s,290,H-12,ang+'° поворот',{size:12.5,anchor:'middle'});ktxt(s,480,H-12,'Side',{size:12.5,anchor:'middle'});
-    var e=base-drift*HH;out(h).innerHTML='Угол поворота <b>'+ang+'°</b> · высота верхнего века в центре лица <b>'+f2((e-top)/HH*24,1)+'</b> / 24. '+(keep||ang===0?verdict(true,'Upper eyelids sit on the 1/2 line in front, three-quarter and side views alike — it reads as the same person'):verdict(false,'Чем сильнее поворот, тем выше поднимаются глаза, и человек выглядит иным, нежели в анфас — сначала проведите линию 1/2 для каждого угла'));}
+    hline(s,10,600,base,'',FC.guide);ktxt(s,600,base-8,'Линия 1/2',{size:12,anchor:'end',fill:FC.guide,weight:'bold'});
+    ktxt(s,100,H-12,'Прямо',{size:12.5,anchor:'middle'});ktxt(s,290,H-12,ang+'° поворот',{size:12.5,anchor:'middle'});ktxt(s,480,H-12,'Сбоку',{size:12.5,anchor:'middle'});
+    var e=base-drift*HH;out(h).innerHTML='Угол поворота <b>'+ang+'°</b> · высота верхнего века в центре лица <b>'+f2((e-top)/HH*24,1)+'</b> / 24. '+(keep||ang===0?verdict(true,'Анфас, вполоборота и в профиль верхнее веко выше линии 1/2 — это один и тот же человек'):verdict(false,'Чем сильнее поворот, тем выше поднимаются глаза, и человек выглядит иным, нежели в анфас — сначала проведите линию 1/2 для каждого угла'));}
   allIn(h,draw);draw();};
 P.p5_mask=function(h){var W=300,H=450;var cv=canvasOf(h,W,H,340),ctx=cv.getContext('2d');var K=W/512;
   function draw(){var mw=rv(h,'mw'),mh=rv(h,'mh'),my=rv(h,'my');ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,W,H);
@@ -310,19 +310,19 @@ P.p5_mask=function(h){var W=300,H=450;var cv=canvasOf(h,W,H,340),ctx=cv.getConte
     var ratio=mw*mh/393216*100;var hair=my<150,neck=my+mh>320,small=mw<130||mh<60||my>185||my+mh<215;
     out(h).innerHTML='Область перекрытия '+mw+' × '+mh+' = '+(mw*mh).toLocaleString()+' ÷ 393,216(512×768) = <b>'+f2(ratio,1)+'%</b>'+(hair?' · '+verdict(false,'Волосы также закрывают часть, и форма головы меняется'):'')+(neck?' · '+verdict(false,'Шея меняется, так как закрыта также воротником одежды'):'')+(small?' · '+verdict(false,'Один глаз или рот вне области — исправленные и неисправленные части выглядят отдельно.'):'')+(!hair&&!neck&&!small?' · '+verdict(true,'Перерисовываются только глаза, нос и рот.'):'');}
   allIn(h,draw);draw();};
-var STYF={anime:[1,0.15,'Anime style','Высота:ширина глаза 1:1, нос — одна светлая точка, рельеф губ опущен'],semireal:[0.75,0.4,'Semi-realistic','Глаза 1:1.5, нос — линия переносицы и тень, рельеф губ слабый'],photo:[0.5,0.8,'Realistic style','Глаза 1:2, нос — плоскости и тень, рельеф губ сохранён']};
+var STYF={anime:[1,0.15,'Аниме','Высота:ширина глаза 1:1, нос — одна светлая точка, рельеф губ опущен'],semireal:[0.75,0.4,'Полуреализм','Глаза 1:1.5, нос — линия переносицы и тень, рельеф губ слабый'],photo:[0.5,0.8,'Фотореалистичный стиль','Глаза 1:2, нос — плоскости и тень, рельеф губ сохранён']};
 P.p5_style=function(h){var W=560,H=340,sty='anime';seg2(h,function(v){sty=v;draw();});
   function draw(){var p=STYF[sty];var s=svgOf(h,W,H);bg(s,W,H);faceFront(s,{sex:'f',cx:150,top:30,H:280,eyeRatio:0.92*p[0]+0.0,ew:0.44*140*(0.8+0.2*p[0]),hairCol:'#D8C09A'});faceSide(s,{sex:'f',cx:430,cy:150,r:105,lip:p[1]});
-    out(h).innerHTML='<b>'+p[2]+'</b>: '+p[3]+'. 위 눈꺼풀 1/2, 코 밑 1/4 같은 <b>높이 기준은 화풍이 바뀌어도 그대로</b>이고, 바뀌는 것은 눈 모양과 코·입술 표현의 양입니다.';}
+    out(h).innerHTML='<b>'+p[2]+'</b>: '+p[3]+'. <b>Ориентиры по высоте</b> — верхнее веко на 1/2, низ носа на 1/4 — <b>не меняются при смене стиля</b>; меняются форма глаз и степень проработки носа и губ.';}
   draw();};
 /* ===================== 6부 진단 ===================== */
 var CHECK6=['① Общая форма (круг · фишка · боковой квадрат)','② Линии высоты (1/2 · 1/4 · три отрезка)','③ Квадраты глаз и расстояние','④ Положение носа, рта и ушей','⑤ Соединение шеи и плеч'];
-var FAIL6=[2,1,0,0,0,4,2,3];var FAILWHY6=['Расстояние между глазами меньше ширины одного глаза.','The part is pushed upward, making the middle of the face long.','The pawn is drawn too long, so the chin is pointed.','Затылок выступает за пределы окружности размера головы.','This is the angle at which the chin appears to stick out forward.','Голова и шея соединены прямой линией, и это выглядит жёстко, как у куклы.','The glasses frame crosses the pupils.','Large lip relief added to the anime-style profile.'];
+var FAIL6=[2,1,0,0,0,4,2,3];var FAILWHY6=['Расстояние между глазами меньше ширины одного глаза.','Черты сдвинуты вверх, и середина лица длинная.','Фигура сёги слишком длинная, и подбородок острый.','Затылок выступает за пределы окружности размера головы.','Под таким углом подбородок кажется выпирающим.','Голова и шея соединены прямой линией, и это выглядит жёстко, как у куклы.','Оправа очков пересекает зрачки.','В аниме-профиле слишком крупный рельеф губ.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
-  function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Try pressing the checklist <b>from the top</b>.';}
-  function press(i,b){var f=+sel.value,at=FAIL6[f];if(i!==done){out(h).innerHTML='In order! First <b>'+CHECK6[done]+'</b>. Смотрите от общего к частному: большая форма, затем мелкие детали.';return;}
-    if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK6[i]+' — 통과';done++;out(h).innerHTML=CHECK6[i]+' 통과. 다음 항목으로.';}
-    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — 여기서 걸림';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b> — здесь впервые возникла проблема: '+FAILWHY6[f]+' 아래 실패 카드 f'+(f+1)+'See the piece being fixed in ';}}
+  function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Проходите по чек-листу <b>сверху вниз</b>.';}
+  function press(i,b){var f=+sel.value,at=FAIL6[f];if(done>=99)return;if(i!==done){out(h).innerHTML='По порядку! Сначала <b>'+CHECK6[done]+'</b>. Смотрите от общего к частному: большая форма, затем мелкие детали.';return;}
+    if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK6[i]+' — пройдено';done++;out(h).innerHTML=CHECK6[i]+' пройдено. К следующему пункту.';}
+    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — здесь сбой';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b> — здесь впервые возникла проблема: '+FAILWHY6[f]+' Ниже карточка сбоя f'+(f+1)+': там смотрите фрагмент для исправления.';}}
   sel.addEventListener('change',build);build();};
 
 /* ===================== 실전 연습장 ===================== */
@@ -335,59 +335,59 @@ function bench(){var S=document.getElementById('bench');if(!S)return;var q=funct
   function upd(e){if(e)touched=true;var sex=q('sex').value,eye=+q('eye').value/100,nose=+q('nose').value/100,gap=+q('gap').value/100,mouth=+q('mouth').value/100;
     var tN=sex==='f'?0.25:0.27,tM=sex==='f'?0.5:1/3,tG=sex==='f'?1.1:1;
     var okE=Math.abs(eye-0.5)<=0.02,okN=Math.abs(nose-tN)<=0.02,okG=Math.abs(gap-tG)<=0.1,okM=Math.abs(mouth-tM)<=0.06;
-    board(S.querySelector('.board'),[['Upper eyelid',f2(eye*24,1)+' / 24',okE],['Under the nose (from the chin)',f2(nose*24,1)+' / 24',okN],['Расстояние между глазами',f2(gap,2)+' 눈',okG],['Mouth position',f2(mouth*100,0)+'%',okM]]);
-    var s=el('svg',{viewBox:'0 0 430 330',role:'img','aria-label':'Proportion workbench face'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:430,height:330,fill:'#fbfcfd'},s);
+    board(S.querySelector('.board'),[['Верхнее веко',f2(eye*24,1)+' / 24',okE],['Низ носа (от подбородка)',f2(nose*24,1)+' / 24',okN],['Расстояние между глазами',f2(gap,2)+' глаз',okG],['Положение рта',f2(mouth*100,0)+'%',okM]]);
+    var s=el('svg',{viewBox:'0 0 430 330',role:'img','aria-label':'Лицо на стенде пропорций'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:430,height:330,fill:'#fbfcfd'},s);
     faceFront(s,{sex:sex,cx:175,top:20,H:290,eyelid:eye,nose:nose,gap:gap,mouth:mouth,guide:['eyelid','nose','mouth'],hairCol:sex==='f'?'#1E1B22':'#3a3a44'});
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Полоса отклонения от эталона'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
-    [['Веко',Math.abs(eye-0.5)/0.1],['Under the nose',Math.abs(nose-tN)/0.1],['Расстояние между глазами',Math.abs(gap-tG)/0.6],['Mouth',Math.abs(mouth-tM)/0.3]].forEach(function(b,i){var v=clamp(b[1],0,1);el('rect',{x:90,y:20+i*42,width:Math.max(4,240*v),height:24,rx:5,fill:v<0.25?C.green:C.orange},s2);ktxt(s2,84,37+i*42,b[0],{size:12.5,anchor:'end',fill:C.ink});});
+    [['Веко',Math.abs(eye-0.5)/0.1],['Низ носа',Math.abs(nose-tN)/0.1],['Расстояние между глазами',Math.abs(gap-tG)/0.6],['Рот',Math.abs(mouth-tM)/0.3]].forEach(function(b,i){var v=clamp(b[1],0,1);el('rect',{x:90,y:20+i*42,width:Math.max(4,240*v),height:24,rx:5,fill:v<0.25?C.green:C.orange},s2);ktxt(s2,84,37+i*42,b[0],{size:12.5,anchor:'end',fill:C.ink});});
     ktxt(s2,90,192,'Чем короче полоска, тем ближе к эталону',{size:11.5});
     var M=[sex==='f'&&okE&&okN,sex==='m'&&okE&&okN&&okM,okG&&(sex==='f'?gap>=1:true)&&okE];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor',(sex==='f'?'Female standard':'Мужской эталон')+': 위 눈꺼풀 12, 코 밑 턱에서 '+f2(tN*24,1)+', 입은 코 밑~턱의 '+(sex==='f'?'по центру':'Nose side 1/3')+'.'],['haru','e10','Assistant','Current eyelid '+f2(eye*24,1)+', 코 밑 '+f2(nose*24,1)+'is it. '+(okE&&okN?'Обе контрольные линии совпали!':'Сначала выровняем по линии эталона.')],['fruitfly','e09','Fruit fly',okG?'Расстояние между глазами тоже хорошее.':'Расстояние между глазами '+(gap<tG?'Like eyes crowded together':'Как глаза, сдвинутые в стороны из-за широкой посадки')+' 보여.']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор',(sex==='f'?'Женский эталон':'Мужской эталон')+': верхнее веко 12, низ носа от подбородка на '+f2(tN*24,1)+', рот на отрезке нос–подбородок: '+(sex==='f'?'по центру':'1/3 у носа')+'.'],['haru','e10','Ассистент','Сейчас веко '+f2(eye*24,1)+', низ носа '+f2(nose*24,1)+'is it. '+(okE&&okN?'Обе контрольные линии совпали!':'Сначала выровняем по линии эталона.')],['fruitfly','e09','Дрозофила',okG?'Расстояние между глазами тоже хорошее.':'Расстояние между глазами '+(gap<tG?'Узко, глаза будто сведены':'Как глаза, сдвинутые в стороны из-за широкой посадки')+' на вид.']]);}
   wire(S,upd);upd();}
-var SWAP_T={fs:['Female front view',{shape:'circle',eye:'1',ear:'low',neck:'thin'}],ms:['Мужское лицо анфас',{shape:'shogi',eye:'2',ear:'high',neck:'thick'}],fp:['Female profile',{shape:'circle',eye:'1',ear:'mid',neck:'thin'}],mp:['Мужской профиль',{shape:'shogi',eye:'2',ear:'back',neck:'thick'}]};
+var SWAP_T={fs:['Женщина анфас',{shape:'circle',eye:'1',ear:'low',neck:'thin'}],ms:['Мужское лицо анфас',{shape:'shogi',eye:'2',ear:'high',neck:'thick'}],fp:['Женщина в профиль',{shape:'circle',eye:'1',ear:'mid',neck:'thin'}],mp:['Мужской профиль',{shape:'shogi',eye:'2',ear:'back',neck:'thick'}]};
 function swap(){var S=document.getElementById('swap');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var touched=false,hit={};
   function upd(e){if(e)touched=true;var tk=q('target').value,T=SWAP_T[tk][1];var o={shape:q('shape').value,eye:q('eye').value,ear:q('ear').value,neck:q('neck').value};
     var front=tk==='fs'||tk==='ms';var earOk=front?(T.ear===o.ear):(T.ear===o.ear);var ok={shape:o.shape===T.shape,eye:o.eye===T.eye,ear:earOk,neck:o.neck===T.neck};var n=Object.keys(ok).filter(function(k){return ok[k];}).length;
     if(n===4&&touched)hit[tk]=1;
-    board(S.querySelector('.board'),[['Outline',o.shape==='circle'?'Carve from the circle':'Circle + pawn',ok.shape],['Соотношение высоты и ширины глаза',o.eye==='1'?'1:1':'1:2',ok.eye],['уши',{low:'От середины глаз до носа',high:'Веко ~ кончик носа',mid:'1/2보다 조금 뒤',back:'1/2보다 꽤 뒤'}[o.ear],ok.ear],['Шея',o.neck==='thin'?'тонко':'жирно',ok.neck]]);
+    board(S.querySelector('.board'),[['Контур',o.shape==='circle'?'Срезать из круга':'Круг + фигура сёги',ok.shape],['Соотношение высоты и ширины глаза',o.eye==='1'?'1:1':'1:2',ok.eye],['уши',{low:'От середины глаз до носа',high:'Веко ~ кончик носа',mid:'Чуть дальше 1/2',back:'Заметно дальше 1/2'}[o.ear],ok.ear],['Шея',o.neck==='thin'?'тонко':'жирно',ok.neck]]);
     var sex=o.shape==='circle'?'f':'m';var s=el('svg',{viewBox:'0 0 360 330',role:'img','aria-label':'Результат смены пола'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:330,fill:'#fbfcfd'},s);
     if(front){var Gf=faceGeo({sex:sex,cx:180,top:20,H:280});faceFront(s,{sex:sex,cx:180,top:20,H:280,eyeRatio:o.eye==='1'?0.92:0.48,neck:true,neckW:o.neck==='thin'?24:38,earTop:o.ear==='low'?Gf.eyelid+18:Gf.eyelid,earBot:o.ear==='low'?Gf.nose-4:Gf.nose-8});}
     else faceSide(s,{sex:sex,cx:200,cy:140,r:100,earX:{low:0.55,mid:0.55,high:0.66,back:0.68}[o.ear],neckW:o.neck==='thin'?0.25:0.5});
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Четыре цели'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
     Object.keys(SWAP_T).forEach(function(k,i){el('rect',{x:16+i*86,y:40,width:78,height:90,rx:8,fill:hit[k]?'#e8f6ec':'#f2f4f7',stroke:hit[k]?C.green:'#d5dbe2'},s2);ktxt(s2,55+i*86,90,SWAP_T[k][0]+(hit[k]?' ✓':''),{size:11.5,anchor:'middle',fill:C.ink});});
     var M=[!!hit.ms,!!hit.fp,Object.keys(hit).length===4];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Цель: '+SWAP_T[tk][0]+'. 맞은 항목 '+n+' / 4.'],['sia','e10','Sia',ok.ear?'Положение ушей правильное.':front?'From the front, the male ear sits higher (from eyelid to nose tip).':'In profile, the male ear sits further back.'],['jupanbot','e16','AbaBot',n===4?'Complete! All four male/female signals are correct!':'Одними глазами тут не обойтись…']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Цель: '+SWAP_T[tk][0]+'. Совпало пунктов '+n+' / 4.'],['sia','e10','Sia',ok.ear?'Положение ушей правильное.':front?'Анфас мужские уши выше (от век до кончика носа).':'В профиль мужские уши дальше назад.'],['jupanbot','e16','АбаБот',n===4?'Готово! Все четыре признака пола верны!':'Одними глазами тут не обойтись…']]);}
   wire(S,upd);upd();}
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false;var get=faceForm(S.querySelector('.ow'),function(){touched=true;upd();});var job=S.querySelector('[name=job]');job.addEventListener('change',function(){touched=true;upd();});
   function upd(){var o=get();var r=facePrompt(o);S.querySelector('.g1 pre').textContent=r.text;var need={sheet:['parts','eyes'],turn:['view','parts'],goods:['age','shape']}[job.value];var jobOk=need.every(function(k){return o[k];});
-    board(S.querySelector('.board'),[['Checklist',r.score+' / 6',r.score===6],['Matches the requested situation',jobOk?'Верно':'Insufficient',jobOk],['Conflict warning',r.warn.length+'шт.',r.warn.length===0],['Обозначение возраста',o.age?'Explicitly adult':'None',!!o.age]]);
-    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Checklist bar'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['Gender','Outline','Глаза','Part height','угол','Возраст'].forEach(function(t,i){var ok=[o.sex,o.shape,o.eyes,o.parts,o.view,o.age][i];el('rect',{x:76,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,70,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
+    board(S.querySelector('.board'),[['Чек-лист',r.score+' / 6',r.score===6],['Соответствие ситуации',jobOk?'Верно':'Не хватает',jobOk],['Конфликты',r.warn.length+'шт.',r.warn.length===0],['Обозначение возраста',o.age?'Явно взрослый':'Нет',!!o.age]]);
+    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Полосы чек-листа'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['Пол','Контур','Глаза','Высота черт','угол','Возраст'].forEach(function(t,i){var ok=[o.sex,o.shape,o.eyes,o.parts,o.view,o.age][i];el('rect',{x:76,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,70,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
     var M=[r.score===6&&r.warn.length===0,o.sex==='m'&&o.shape==='angular'&&o.eyes==='almond'&&o.view==='side',o.sex==='f'&&o.shape==='round'&&o.eyes==='big'&&o.age==='adult'];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Requested situation: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Contains the pieces that are needed.':'A piece essential to this situation is missing.')],['haru','e10','Assistant','Checklist '+r.score+' / 6'+(r.miss.length?', 빠진 것: '+r.miss.join(', '):'!')],['fruitfly','e09','Fruit fly',r.warn.length?r.warn[0]:'No conflict. The sentences agree with each other.']]);}
-  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied!';},function(){cp.textContent='Select and copy it yourself';});});upd();}
-var DESK_CA=['Глаза посажены близко','Part pushed upward','Pawn is long','Выпирание затылка','Angle at which the chin protrudes','Шея соединена прямой линией','Glasses frame covers the eyes','Excessive lip relief'];
-var DESK_SYM=['Глаза сдвинуты к центру, и кажется, что есть косоглазие','The forehead is narrow and the eye-to-nose distance is long, so the face looks stretched out','У мужского лица острый подбородок и слишком длинное лицо','In profile the back of the head bulges out a lot, looking dull','Профиль с тонкой шеей, но подбородок выглядит выступающим вперёд','In profile the head and neck join in a bent straight line, looking doll-like','With glasses on, the frame line passes right through the center of the pupils','The mouth area of an anime-style female profile bulges forward'];
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Ситуация: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Нужные части есть.':'Не хватает обязательного здесь фрагмента.')],['haru','e10','Ассистент','Чек-лист '+r.score+' / 6'+(r.miss.length?', не хватает: '+r.miss.join(', '):'!')],['fruitfly','e09','Дрозофила',r.warn.length?r.warn[0]:'Противоречий нет. Фразы согласуются.']]);}
+  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Скопировано';},function(){cp.textContent='Выделите и скопируйте сами';});});upd();}
+var DESK_CA=['Глаза посажены близко','Черты сбиты вверх','Длинная фигура сёги','Выпирание затылка','Выпирающий угол подбородка','Шея соединена прямой линией','Оправа закрывает глаза','Лишний рельеф губ'];
+var DESK_SYM=['Глаза сдвинуты к центру, и кажется, что есть косоглазие','Лоб узкий, а от глаз до носа далеко — лицо кажется вытянутым','У мужского лица острый подбородок и слишком длинное лицо','Голова в профиль сильно раздута назад и выглядит грузно','Профиль с тонкой шеей, но подбородок выглядит выступающим вперёд','В профиль голова и шея соединены ломаными прямыми, как у куклы','После надевания очков линия оправы идёт прямо через зрачки','У женщины в аниме-профиле зона рта выпячена вперёд'];
 function desk(){var S=document.getElementById('desk');if(!S)return;var CA=DESK_CA,SYM=DESK_SYM;
   var cur=0,streak=0,seen={},wrong=0,right=0,touched=false;var r=rng(Date.now()%9999+1);
-  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='Symptom: '+SYM[cur];var o=S.querySelector('.deskopts');o.innerHTML='';
+  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='Симптом: '+SYM[cur];var o=S.querySelector('.deskopts');o.innerHTML='';
     var opts=[cur];while(opts.length<4){var k=Math.floor(r()*8);if(opts.indexOf(k)<0)opts.push(k);}opts.sort(function(){return r()-.5;});
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=CA[k];b.addEventListener('click',function(){touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});}
-  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['Consecutive correct',streak,streak>=3],['Угаданный тип',n+' / 8',n===8],['Попадание',right,right>0],['Incorrect',wrong,wrong===0]]);
+  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['Серия ответов',streak,streak>=3],['Угаданный тип',n+' / 8',n===8],['Попадание',right,right>0],['Неверно',wrong,wrong===0]]);
     var M=[streak>=3,n===8,right>=5&&wrong===0];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Угаданный тип ошибки'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:C.ink});});
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Order: overall shape → height guidelines → eye box → nose, mouth, ears → neck and shoulders.'],['haru','e10','Assistant','Streak '+streak+'шт., правильный тип '+n+' / 8입니다.'],['x2','e09','Evaluation panel X2',wrong?'Review what you got wrong on the Part 6 failure cards.':'Nothing wrong yet!']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Порядок: общая форма → линии высоты → рамки глаз → нос, рот, уши → шея, плечи.'],['haru','e10','Ассистент','Подряд '+streak+'шт., правильный тип '+n+' / 8.'],['x2','e09','Жюри X2',wrong?'Ошибки разберите снова по карточкам сбоев в части 6.':'Ошибок пока нет!']]);}
   next();upd();}
 /* 프롬프트 복사 버튼(직접 만들기 실습) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.promptbox .copy');if(!b||b.closest('#workshop'))return;var pre=b.parentNode.querySelector('pre');if(!pre)return;var t=pre.textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!';},function(){b.textContent='Select and copy it yourself';});else b.textContent='Select and copy it yourself';});
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано';},function(){b.textContent='Выделите и скопируйте сами';});else b.textContent='Выделите и скопируйте сами';});
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
-  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Поиск понятия (напр.: тень, морщины, интенсивность)';inp.setAttribute('aria-label','Knowledge index search');
-  var TY={Concept:'понятие',Method:'Method',Analogy:'Analogy',Application:'Usage',OpenQuestion:'Open question'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+n.definition.ko).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+n.definition.ko+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Соседи: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">설명 보러 가기 →</a></div>';}).join('');}
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
+  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Поиск понятия (напр.: тень, морщины, интенсивность)';inp.setAttribute('aria-label','Поиск по указателю знаний');
+  var TY={Concept:'понятие',Method:'метод',Analogy:'Аналогия',Application:'Применение',OpenQuestion:'Открытые вопросы'};var pre=document.body.getAttribute('data-root')||'';
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition)).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition)+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Соседи: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">К объяснению →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -400,8 +400,39 @@ function kg(){var raw=document.getElementById('kg-raw');var mount=document.getEl
     if(x==='bib')dl(base+'.bib',refs.map(function(r){return '@misc{'+r.id+',\n  title = {'+r.title+'},\n  author = {'+r.author+'},\n  note = {'+(r.note||'')+'},\n  year = {'+r.year+'}\n}';}).join('\n\n'));
     if(x==='ris')dl(base+'.ris',refs.map(function(r){return 'TY  - GEN\nTI  - '+r.title+'\nAU  - '+r.author+'\nPY  - '+r.year+'\nN1  - '+(r.note||'')+'\nER  - ';}).join('\n'));});});}
 
-function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){var k=h.getAttribute('data-panel');if(P[k]){try{P[k](h);}catch(e){h.textContent='Failed to load the experiment.';if(window.console)console.warn(k,e);}}});
+function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){var k=h.getAttribute('data-panel');if(P[k]){try{P[k](h);}catch(e){h.textContent='Не удалось загрузить опыт.';if(window.console)console.warn(k,e);}}});
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();

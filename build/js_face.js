@@ -285,7 +285,7 @@ var CHECK6=['① 큰 틀(원·장기말·옆 상자)','② 높이 기준선(1/2�
 var FAIL6=[2,1,0,0,0,4,2,3];var FAILWHY6=['눈 사이가 눈 하나보다 좁습니다.','부위가 위로 몰려 가운데 얼굴이 깁니다.','장기말을 너무 길게 그려 턱이 뾰족합니다.','뒤통수가 머리 크기 원 밖으로 부풀었습니다.','턱이 앞으로 튀어나와 보이는 각도입니다.','머리와 목을 직선으로 이어 인형처럼 딱딱합니다.','안경 테가 눈동자를 가로지릅니다.','애니풍 옆얼굴에 입술 기복을 크게 넣었습니다.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK6.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='점검표를 <b>위에서부터</b> 눌러 보세요.';}
-  function press(i,b){var f=+sel.value,at=FAIL6[f];if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK6[done]+'</b>을 보세요. 큰 틀에서 작은 부위 순서입니다.';return;}
+  function press(i,b){var f=+sel.value,at=FAIL6[f];if(done>=99)return;if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK6[done]+'</b>을 보세요. 큰 틀에서 작은 부위 순서입니다.';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK6[i]+' — 통과';done++;out(h).innerHTML=CHECK6[i]+' 통과. 다음 항목으로.';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK6[i]+' — 여기서 걸림';done=99;out(h).innerHTML='<b>'+CHECK6[i]+'</b>에서 처음 걸렸습니다: '+FAILWHY6[f]+' 아래 실패 카드 f'+(f+1)+'에서 고치는 조각을 보세요.';}}
   sel.addEventListener('change',build);build();};

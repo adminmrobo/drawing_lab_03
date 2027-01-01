@@ -238,3 +238,5 @@ nav.top .i18n-pick select{max-width:34vw}
 .duo>*,.pair>*{min-width:0}
 .fx{white-space:normal;overflow-wrap:anywhere}
 .mathbox table{display:block;overflow-x:auto}
+
+.kg-item,.kg-item div{overflow-wrap:anywhere}
